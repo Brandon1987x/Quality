@@ -64,6 +64,20 @@
     .pcba-zone:hover .zone-tag {
       fill: #38bdf8;
     }
+    .dwg-zone {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dwg-zone:hover .dwg-box {
+      stroke: #38bdf8;
+      stroke-width: 2.2;
+      fill: rgba(56, 189, 248, 0.14);
+    }
+    .dwg-zone.active .dwg-box {
+      stroke: #38bdf8;
+      stroke-width: 2.5;
+      fill: rgba(56, 189, 248, 0.2);
+    }
     button, a, [role="button"], input[type="range"] {
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
@@ -141,9 +155,13 @@
             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
             <span>Standards &amp; Docs</span>
           </button>
+          <button type="button" data-tab="drawings" class="nav-tab whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+            <i data-lucide="drafting-compass" class="w-3.5 h-3.5"></i>
+            <span>Drawings</span>
+          </button>
           <button type="button" data-tab="checker" class="nav-tab whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-400 hover:text-slate-200 border border-transparent">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span>Disposition Checker</span>
+            <span>Checker</span>
           </button>
         </nav>
       </div>
@@ -680,22 +698,216 @@
       </div>
     </section>
 
+    <!-- VIEW 5: ENGINEERING DRAWINGS & HOW TO READ THEM -->
+    <section id="view-drawings" class="view-section hidden space-y-6">
+      <!-- Interactive Blueprint Anatomy Reader -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">ASME Y14.100 // Y14.5 // IPC-2615</span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-100">How to Read an Aerospace PCBA Engineering Drawing</h2>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Click any highlighted blueprint zone below (Title Block, Revision Block, Flag Notes, Assembly View, GD&amp;T Frame, or AS9102C Balloons) to inspect what it controls.</p>
+          </div>
+          <a href="https://standards.nasa.gov/sites/default/files/standards/KSC/H/1/GP-435-Vol-I-Chg-H-1.pdf" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 transition-colors">
+            <span>NASA Drawing Practices (PDF)</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Interactive SVG Engineering Drawing Sheet -->
+          <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#071120] p-2 sm:p-3 overflow-hidden">
+            <svg viewBox="0 0 680 420" class="w-full h-auto select-none" role="img" aria-label="Interactive PCBA Engineering Drawing Anatomy">
+              <!-- Blueprint Sheet Border & Zone Grid -->
+              <rect x="10" y="10" width="660" height="400" fill="#091526" stroke="#334155" stroke-width="2"/>
+              <rect x="24" y="24" width="632" height="372" fill="none" stroke="#475569" stroke-width="1.2"/>
+              <!-- Zone markers (A/B rows, 1/2/3/4 columns) -->
+              <g fill="#64748b" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">
+                <text x="105" y="20">4</text><text x="265" y="20">3</text><text x="425" y="20">2</text><text x="580" y="20">1</text>
+                <text x="17" y="120">B</text><text x="17" y="305">A</text>
+              </g>
+
+              <!-- ZONE 1: GENERAL & FLAG NOTES (Left Column) -->
+              <g class="dwg-zone active" data-dwg-zone="notes" tabindex="0" role="button" aria-label="Inspect General and Flag Notes">
+                <rect class="dwg-box" x="34" y="34" width="185" height="225" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="44" y="52" fill="#e2e8f0" font-family="monospace" font-size="10" font-weight="700">NOTES: (UNLESS SPECIFIED)</text>
+                <text x="44" y="72" fill="#94a3b8" font-family="monospace" font-size="8.5">1. ASSEMBLE PER J-STD-001JS</text>
+                <text x="44" y="88" fill="#94a3b8" font-family="monospace" font-size="8.5">2. INSPECT PER IPC-A-610J</text>
+                <text x="56" y="101" fill="#38bdf8" font-family="monospace" font-size="8.5">CLASS 3 (AEROSPACE)</text>
+                <text x="44" y="118" fill="#94a3b8" font-family="monospace" font-size="8.5">3. CONFORMAL COAT TYPE AR</text>
+                <text x="56" y="131" fill="#94a3b8" font-family="monospace" font-size="8.5">PER NASA-STD-8739.1B</text>
+                <text x="44" y="148" fill="#94a3b8" font-family="monospace" font-size="8.5">4. MARK IUID PER MIL-STD-130N</text>
+                <!-- Flag Note Delta 1 -->
+                <polygon points="52,168 43,183 61,183" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="52" y="180" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="8" font-weight="700">1</text>
+                <text x="68" y="179" fill="#fcd34d" font-family="monospace" font-size="8.5">NO COAT KEEP-OUT</text>
+                <!-- Flag Note Delta 2 -->
+                <polygon points="52,196 43,211 61,211" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="52" y="208" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="8" font-weight="700">2</text>
+                <text x="68" y="207" fill="#fcd34d" font-family="monospace" font-size="8.5">STAKE C22 / L4 EPOXY</text>
+                <!-- Balloon #1 -->
+                <circle cx="204" cy="70" r="9" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+                <text x="204" y="73" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="8.5" font-weight="700">1</text>
+                <text x="44" y="246" fill="#38bdf8" font-family="sans-serif" font-size="9.5" font-weight="700">GENERAL &amp; FLAG NOTES</text>
+              </g>
+
+              <!-- ZONE 2: REVISION HISTORY BLOCK (Top Right) -->
+              <g class="dwg-zone" data-dwg-zone="revblock" tabindex="0" role="button" aria-label="Inspect Revision Block">
+                <rect class="dwg-box" x="454" y="34" width="192" height="84" rx="6" fill="rgba(15,23,42,0.55)" stroke="#64748b" stroke-width="1.3"/>
+                <text x="550" y="49" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9" font-weight="700">REVISIONS</text>
+                <line x1="454" y1="55" x2="646" y2="55" stroke="#475569" stroke-width="1"/>
+                <text x="462" y="68" fill="#94a3b8" font-family="monospace" font-size="7.5">ZONE | REV | DESCRIPTION | DATE</text>
+                <text x="462" y="82" fill="#cbd5e1" font-family="monospace" font-size="7.5">ALL  |  A  | INITIAL REL | 2024</text>
+                <text x="462" y="95" fill="#cbd5e1" font-family="monospace" font-size="7.5">B2   |  B  | ADD FLAG 1  | 2025</text>
+                <text x="462" y="108" fill="#38bdf8" font-family="monospace" font-size="7.5" font-weight="700">B3   |  C  | IPC-610J    | 2026</text>
+              </g>
+
+              <!-- ZONE 3: ASSEMBLY VIEW, PIN 1, POLARITY & DATUMS (Center) -->
+              <g class="dwg-zone" data-dwg-zone="assembly" tabindex="0" role="button" aria-label="Inspect Assembly View and Polarity">
+                <rect class="dwg-box" x="234" y="54" width="206" height="195" rx="6" fill="rgba(15,23,42,0.5)" stroke="#64748b" stroke-width="1.3"/>
+                <!-- Board outline -->
+                <rect x="256" y="76" width="154" height="114" rx="4" fill="#0d2922" stroke="#34d399" stroke-width="1.5"/>
+                <!-- U1 with Pin 1 dot -->
+                <rect x="274" y="96" width="48" height="48" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+                <circle cx="282" cy="104" r="3" fill="#f59e0b"/>
+                <text x="298" y="124" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9" font-weight="700">U1</text>
+                <text x="282" y="91" fill="#fcd34d" font-family="monospace" font-size="7.5">PIN 1</text>
+                <!-- Polarized Cap C12 (+) -->
+                <rect x="344" y="100" width="38" height="20" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+                <rect x="344" y="100" width="8" height="20" fill="#f59e0b"/>
+                <text x="336" y="114" fill="#fcd34d" font-family="monospace" font-size="11" font-weight="700">+</text>
+                <text x="366" y="113" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="8">C12</text>
+                <!-- Diode D4 Cathode Bar -->
+                <rect x="344" y="144" width="38" height="16" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+                <line x1="376" y1="144" x2="376" y2="160" stroke="#38bdf8" stroke-width="3"/>
+                <text x="361" y="155" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="8">D4</text>
+                <!-- Datum A & B symbols -->
+                <rect x="256" y="198" width="16" height="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="264" y="209" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="9" font-weight="700">B</text>
+                <line x1="264" y1="190" x2="264" y2="198" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="337" y="238" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="9.5" font-weight="700">ASSEMBLY VIEW, PIN 1 &amp; POLARITY</text>
+              </g>
+
+              <!-- ZONE 4: GD&T FEATURE CONTROL FRAME (Middle Right) -->
+              <g class="dwg-zone" data-dwg-zone="gdt" tabindex="0" role="button" aria-label="Inspect GD&T Feature Control Frame">
+                <rect class="dwg-box" x="454" y="132" width="192" height="117" rx="6" fill="rgba(15,23,42,0.55)" stroke="#64748b" stroke-width="1.3"/>
+                <text x="550" y="152" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="9" font-weight="700">4X ⌀3.20 ±0.05 MTG HOLES</text>
+                <!-- Feature Control Frame boxes -->
+                <g transform="translate(466,164)">
+                  <rect x="0" y="0" width="26" height="24" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+                  <text x="13" y="16" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="700">⌖</text>
+                  <rect x="26" y="0" width="68" height="24" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+                  <text x="60" y="15" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="9.5" font-weight="700">⌀0.25 Ⓜ</text>
+                  <rect x="94" y="0" width="24" height="24" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+                  <text x="106" y="15" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="10" font-weight="700">A</text>
+                  <rect x="118" y="0" width="24" height="24" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+                  <text x="130" y="15" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="10" font-weight="700">B</text>
+                  <rect x="142" y="0" width="24" height="24" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+                  <text x="154" y="15" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="10" font-weight="700">C</text>
+                </g>
+                <text x="550" y="210" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8">BASIC DIM: [102.00]</text>
+                <text x="550" y="236" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="9.5" font-weight="700">GD&amp;T FEATURE CONTROL FRAME</text>
+              </g>
+
+              <!-- ZONE 5: AS9102C BALLOONED CHARACTERISTICS (Bottom Left) -->
+              <g class="dwg-zone" data-dwg-zone="balloons" tabindex="0" role="button" aria-label="Inspect AS9102C Ballooned Callouts">
+                <rect class="dwg-box" x="34" y="272" width="286" height="112" rx="6" fill="rgba(15,23,42,0.55)" stroke="#64748b" stroke-width="1.3"/>
+                <text x="48" y="294" fill="#e2e8f0" font-family="monospace" font-size="9.5" font-weight="700">AS9102C FAIR BALLOONED CALLOUTS</text>
+                <g transform="translate(48,308)">
+                  <circle cx="14" cy="14" r="11" fill="#0f172a" stroke="#fb7185" stroke-width="1.6"/>
+                  <text x="14" y="18" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="10" font-weight="700">1</text>
+                  <text x="34" y="12" fill="#cbd5e1" font-family="monospace" font-size="8">Note 2: IPC-A-610J Class 3</text>
+                  <text x="34" y="23" fill="#94a3b8" font-family="monospace" font-size="7.5">Form 3 Row 1 → Visual Pass</text>
+
+                  <circle cx="14" cy="46" r="11" fill="#0f172a" stroke="#fb7185" stroke-width="1.6"/>
+                  <text x="14" y="50" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="10" font-weight="700">2</text>
+                  <text x="34" y="44" fill="#cbd5e1" font-family="monospace" font-size="8">Dim: ⌀3.20 ±0.05 (Zone B1)</text>
+                  <text x="34" y="55" fill="#94a3b8" font-family="monospace" font-size="7.5">Form 3 Row 2 → Measured 3.21 mm</text>
+                </g>
+              </g>
+
+              <!-- ZONE 6: TITLE BLOCK & DEFAULT TOLERANCES (Bottom Right) -->
+              <g class="dwg-zone" data-dwg-zone="titleblock" tabindex="0" role="button" aria-label="Inspect Title Block and Tolerances">
+                <rect class="dwg-box" x="334" y="272" width="312" height="112" rx="6" fill="rgba(15,23,42,0.65)" stroke="#64748b" stroke-width="1.4"/>
+                <line x1="472" y1="272" x2="472" y2="384" stroke="#475569" stroke-width="1"/>
+                <line x1="472" y1="316" x2="646" y2="316" stroke="#475569" stroke-width="1"/>
+                <line x1="472" y1="352" x2="646" y2="352" stroke="#475569" stroke-width="1"/>
+                <!-- Left tolerance block -->
+                <text x="344" y="290" fill="#e2e8f0" font-family="monospace" font-size="8" font-weight="700">UNLESS SPECIFIED (MM)</text>
+                <text x="344" y="306" fill="#cbd5e1" font-family="monospace" font-size="8">.X   ± 0.25</text>
+                <text x="344" y="320" fill="#cbd5e1" font-family="monospace" font-size="8">.XX  ± 0.13</text>
+                <text x="344" y="334" fill="#cbd5e1" font-family="monospace" font-size="8">.XXX ± 0.05</text>
+                <text x="344" y="348" fill="#cbd5e1" font-family="monospace" font-size="8">ANG  ± 0.5°</text>
+                <text x="344" y="368" fill="#38bdf8" font-family="monospace" font-size="7.5">3RD ANGLE PROJECTION</text>
+                <!-- Right Part Number / Rev -->
+                <text x="482" y="290" fill="#94a3b8" font-family="monospace" font-size="7.5">TITLE</text>
+                <text x="482" y="305" fill="#f8fafc" font-family="monospace" font-size="9" font-weight="700">PCBA, AVIONICS CTRL</text>
+                <text x="482" y="330" fill="#94a3b8" font-family="monospace" font-size="7.5">DWG NO.              REV</text>
+                <text x="482" y="344" fill="#38bdf8" font-family="monospace" font-size="9.5" font-weight="700">9042-0100            C</text>
+                <text x="482" y="369" fill="#94a3b8" font-family="monospace" font-size="8">SCALE: 2:1  SHEET 1 OF 3</text>
+              </g>
+            </svg>
+
+            <!-- Mobile Thumb Buttons for Blueprint Zones -->
+            <div class="grid grid-cols-3 gap-1.5 mt-3 lg:hidden">
+              <button type="button" data-dwg-zone="notes" class="dwg-pill px-2 py-2 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40">Flag Notes</button>
+              <button type="button" data-dwg-zone="revblock" class="dwg-pill px-2 py-2 rounded-lg text-[11px] font-medium bg-slate-900 text-slate-300 border border-slate-700">Rev Block</button>
+              <button type="button" data-dwg-zone="assembly" class="dwg-pill px-2 py-2 rounded-lg text-[11px] font-medium bg-slate-900 text-slate-300 border border-slate-700">Pin 1 / Pol</button>
+              <button type="button" data-dwg-zone="gdt" class="dwg-pill px-2 py-2 rounded-lg text-[11px] font-medium bg-slate-900 text-slate-300 border border-slate-700">GD&amp;T Frame</button>
+              <button type="button" data-dwg-zone="balloons" class="dwg-pill px-2 py-2 rounded-lg text-[11px] font-medium bg-slate-900 text-slate-300 border border-slate-700">AS9102C</button>
+              <button type="button" data-dwg-zone="titleblock" class="dwg-pill px-2 py-2 rounded-lg text-[11px] font-medium bg-slate-900 text-slate-300 border border-slate-700">Title Block</button>
+            </div>
+          </div>
+
+          <!-- Blueprint Zone Inspector Detail Card -->
+          <div id="dwgInspectorPanel" class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5 space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Essential GD&T & PCBA Drawing Symbols Reference -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="mb-4">
+          <h3 class="text-sm sm:text-base font-bold text-slate-100">Essential Engineering Drawing &amp; GD&amp;T Symbols</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Quick-decode cheat sheet for symbols commonly seen on ASME Y14.5 / IPC-2615 aerospace PCBA prints</p>
+        </div>
+        <div id="dwgSymbolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- 5-Step New QC Technician Drawing Verification Checklist -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-100">5-Step Shop-Floor Drawing Verification Checklist</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Run through these 5 checks before inspecting any board or signing an AS9102C FAIR</p>
+          </div>
+          <span id="dwgCheckProgress" class="mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-sky-300">0 / 5 Checked</span>
+        </div>
+        <div id="dwgChecklist" class="space-y-2"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Mobile Bottom Navigation Bar (thumb-friendly, safe-area aware) -->
   <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#090d16]/95 backdrop-blur-xl border-t border-slate-800/90 safe-bottom" aria-label="Mobile navigation">
-    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5 pb-1">
+    <div class="grid grid-cols-5 gap-1 px-1.5 pt-1.5 pb-1">
       <button type="button" data-tab="atlas" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition-colors text-sky-300 bg-sky-500/15">
         <i data-lucide="scan-eye" class="w-4 h-4 mb-0.5"></i>
-        <span>PCBA Atlas</span>
+        <span>Atlas</span>
       </button>
       <button type="button" data-tab="as9100" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors text-slate-400">
         <i data-lucide="shield-check" class="w-4 h-4 mb-0.5"></i>
         <span>AS9100D</span>
       </button>
+      <button type="button" data-tab="drawings" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors text-slate-400">
+        <i data-lucide="drafting-compass" class="w-4 h-4 mb-0.5"></i>
+        <span>Drawings</span>
+      </button>
       <button type="button" data-tab="standards" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors text-slate-400">
         <i data-lucide="book-open" class="w-4 h-4 mb-0.5"></i>
-        <span>Standards</span>
+        <span>Docs</span>
       </button>
       <button type="button" data-tab="checker" class="mobile-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors text-slate-400">
         <i data-lucide="sliders-horizontal" class="w-4 h-4 mb-0.5"></i>
@@ -1721,6 +1933,82 @@
       }
     ];
 
+    const DRAWING_ZONES = {
+      notes: {
+        badge: 'ZONE B4 // NOTES',
+        title: 'General Notes & Flag Notes (Delta Callouts)',
+        whatItIs: 'The legal contract rules of the drawing. General Notes apply to the entire assembly (e.g., IPC-A-610J Class 3, J-STD-001JS, conformal coating, MIL-STD-130N marking). Flag Notes (numbers inside a triangle △1, △2) apply ONLY to the specific component or area where that triangle is pointed on the drawing.',
+        howToRead: 'Always read EVERY note before picking up a microscope or caliper. Drawing notes override default IPC rules—for example, if a note specifies "<15% BGA voiding" or "No-Coat Keep-Out on J1", the drawing wins over generic IPC baselines.',
+        pitfall: 'New techs often skip straight to the board picture and miss a Flag Note requiring epoxy staking, torque paint, or a conformal coat keep-out zone.',
+        std: 'ASME Y14.100 & IPC J-STD-001J Clause 1.7 (Order of Precedence)',
+        url: 'https://standards.nasa.gov/sites/default/files/standards/KSC/H/1/GP-435-Vol-I-Chg-H-1.pdf'
+      },
+      revblock: {
+        badge: 'ZONE B1 // REVISIONS',
+        title: 'Revision History Block & Zone Locator',
+        whatItIs: 'The chronological audit trail in the upper-right corner tracking every authorized engineering change (Rev A → B → C), including the drawing Zone (like B3) where the change occurred and the ECO/ECN date.',
+        howToRead: 'Match the latest Revision letter in the Revision Block to the Title Block AND to your shop-floor work order / traveler. Use the Zone column (letters on the side, numbers across top/bottom) like Battleship coordinates to jump straight to what changed.',
+        pitfall: 'Inspecting hardware to an outdated print revision (e.g., Rev B instead of Rev C) is a major AS9100D Clause 8.5.2 configuration management audit finding.',
+        std: 'ASME Y14.100 & AS9100D Clause 8.5.2',
+        url: 'https://blog.ansi.org/ansi/what-are-the-asme-y14-5-and-asme-y14-100-standards/'
+      },
+      assembly: {
+        badge: 'ZONE B2–B3 // ASSEMBLY VIEW',
+        title: 'Assembly View, Pin 1, Polarity & Datums',
+        whatItIs: 'The top (primary) and bottom (secondary) pictorial views showing where every component sits, its Reference Designator (U1, R14, C12, D4), orientation marks (Pin 1 dot/chamfer, diode cathode band, capacitor "+" stripe), and Datum letters (A, B, C).',
+        howToRead: 'Cross-check every polarized part against BOTH the drawing and the silkscreen: Pin 1 chamfer/dot on ICs, "+" positive bar on tantalum/electrolytic capacitors, and cathode stripe on diodes. Remember: if silkscreen and the Assembly Drawing disagree, the Assembly Drawing wins.',
+        pitfall: 'Assuming the white bar on a component always means negative—on diodes it marks the cathode (-), but on tantalum SMD capacitors the stripe marks the positive (+) anode!',
+        std: 'IPC-2615 / IPC-2614 & IPC-A-610J Component Orientation',
+        url: 'https://www.electronics.org/TOC/IPC-2615.pdf'
+      },
+      gdt: {
+        badge: 'ZONE B1 // GD&T',
+        title: 'GD&T Feature Control Frame (ASME Y14.5)',
+        whatItIs: 'A standardized symbolic box telling you the exact geometric tolerance allowed on a feature (like mounting holes, board flatness, or connector position) relative to physical reference surfaces called Datums (A, B, C).',
+        howToRead: 'Read left to right: [ ⌖ | ⌀0.25 Ⓜ | A | B | C ] means: "True Position (⌖) must fall within a 0.25 mm diameter cylindrical tolerance zone at Maximum Material Condition (Ⓜ), measured from Primary Datum A (usually board surface), Secondary Datum B, and Tertiary Datum C."',
+        pitfall: 'Confusing a Basic Dimension inside a rectangle [102.00] with a standard tolerance—Basic Dimensions have NO default title-block tolerance; their tolerance comes exclusively from the Feature Control Frame.',
+        std: 'ASME Y14.5-2018 (R2024) & IPC-2615',
+        url: 'https://blog.ansi.org/ansi/what-are-the-asme-y14-5-and-asme-y14-100-standards/'
+      },
+      balloons: {
+        badge: 'ZONE A3–A4 // FAIR',
+        title: 'AS9102C Ballooned Drawing & Form 3 Accountability',
+        whatItIs: 'For aerospace First Article Inspection (FAI), quality engineers place numbered circles ("balloons") next to EVERY requirement on the drawing—including dimensions, GD&T frames, AND every general/flag note.',
+        howToRead: 'Each balloon number (①, ②, ③...) maps 1-to-1 to a numbered row on AS9102C Form 3 (Characteristic Accountability). You record the exact drawing requirement, the calibrated tool used, and the actual measured value (not just "Pass" for numerical dimensions).',
+        pitfall: 'Forgetting to balloon drawing notes or recording "OK / Pass" instead of an actual measured number (e.g. 3.21 mm) on Form 3—one of the #1 reasons primes reject aerospace FAIRs.',
+        std: 'SAE AS9102 Rev C (Forms 1–3) & AS9100D Clause 8.5.1.3',
+        url: 'https://www.asytra.com/blog/as9102-forms-explained/'
+      },
+      titleblock: {
+        badge: 'ZONE A1–A2 // TITLE BLOCK',
+        title: 'Title Block, Units & Default Tolerances',
+        whatItIs: 'The bottom-right master ID box showing Part Number, Revision, Sheet count (e.g., Sheet 1 of 3), Scale, Projection Angle (3rd Angle = standard U.S.), Units (mm vs. inches), and Default Decimal Tolerances.',
+        howToRead: 'Count the decimal places on any dimension without an explicit ± tolerance! If a dimension reads 12.50 (two decimal places), apply the .XX default tolerance (±0.13 mm). Three decimals (12.500) requires the tighter .XXX tolerance (±0.05 mm).',
+        pitfall: 'Mixing up millimeters and inches, or forgetting to check Sheet 2 and Sheet 3 of a multi-sheet PCBA drawing where bottom-side components and mechanical stackups live.',
+        std: 'ASME Y14.100 / ASME Y14.1 & NASA KSC-GP-435',
+        url: 'https://standards.nasa.gov/sites/default/files/standards/KSC/H/1/GP-435-Vol-I-Chg-H-1.pdf'
+      }
+    };
+
+    const DRAWING_SYMBOLS = [
+      { sym: '⌖', name: 'True Position', desc: 'Controls exact center location of mounting holes or connector pins relative to Datums A/B/C.' },
+      { sym: '⏥', name: 'Flatness (Bow/Twist)', desc: 'Limits how much a PCB surface or heatsink plane can warp between two parallel planes.' },
+      { sym: '⌓', name: 'Surface Profile', desc: 'Defines a 3D tolerance boundary around a board edge contour, cutout, or enclosure profile.' },
+      { sym: '⊥', name: 'Perpendicularity', desc: 'Ensures press-fit pins, standoffs, or right-angle headers sit 90° square to the datum plane.' },
+      { sym: '[ A ]', name: 'Datum Feature', desc: 'Primary physical reference surface/hole (A, B, or C) that all GD&T measurements start from.' },
+      { sym: '[12.50]', name: 'Basic Dimension', desc: 'Theoretically exact boxed number; tolerance is governed by a GD&T frame, NOT the title block.' },
+      { sym: '(25.40)', name: 'Reference Dim', desc: 'Information-only value in parentheses—do NOT reject hardware or require FAI measurement on it.' },
+      { sym: '△1', name: 'Flag Note (Delta)', desc: 'Points to a specific numbered requirement in the Notes list (e.g., staking, torque, keep-out).' }
+    ];
+
+    const DRAWING_CHECKLIST = [
+      'Confirm Drawing Number, Revision Letter, and Total Sheet Count match the shop traveler / work order.',
+      'Check Units (mm vs. inches) and Default Decimal Tolerances (.X / .XX / .XXX) in the Title Block.',
+      'Read ALL General Notes and Flag Notes (△) before inspecting—drawing notes override default IPC rules.',
+      'Verify Polarity & Orientation (Pin 1 dot, tantalum "+" stripe, diode cathode band) against the Assembly View.',
+      'Confirm every dimension, GD&T frame, and note is ballooned and recorded with actual values on AS9102C Form 3.'
+    ];
+
     // =========================================================================
     // STATE MANAGEMENT (OFFLINE-SAFE WITH TRY/CATCH LOCALSTORAGE)
     // =========================================================================
@@ -1737,7 +2025,9 @@
       cardCondition: {},
       bookmarks: new Set(),
       vaultDocs: [],
-      activeReaderDocId: null
+      activeReaderDocId: null,
+      activeDwgZone: 'notes',
+      checkedDwgSteps: new Set()
     };
 
     try {
@@ -1763,67 +2053,224 @@
     }
 
     // =========================================================================
-    // HELPER: INLINE SVG PASS/FAIL GEOMETRY DIAGRAMS
+    // HELPER: INLINE SVG PASS/FAIL GEOMETRY DIAGRAMS (ALL 10 MODES × CLASS 1–3)
     // =========================================================================
-    function buildGeometrySvg(type) {
-      const wrapStart = '<svg viewBox="0 0 420 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Acceptable vs Defect Cross-Section">';
+    function buildGeometrySvg(type, cls) {
+      const c = cls || state.activeClass || 3;
+      const wrapStart = `<svg viewBox="0 0 420 132" class="w-full h-32 rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Class ${c} Acceptable vs Defect Cross-Section">`;
       const wrapEnd = '</svg>';
-      const divider = '<line x1="210" y1="12" x2="210" y2="108" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>';
-      const labels = '<text x="16" y="22" fill="#34d399" font-size="10" font-weight="700" font-family="monospace">ACCEPTABLE</text><text x="226" y="22" fill="#fb7185" font-size="10" font-weight="700" font-family="monospace">DEFECT</text>';
+      const divider = '<line x1="210" y1="10" x2="210" y2="122" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>';
+      const labels = `<text x="14" y="20" fill="#34d399" font-size="9.5" font-weight="700" font-family="monospace">CLASS ${c} ACCEPTABLE</text><text x="224" y="20" fill="#fb7185" font-size="9.5" font-weight="700" font-family="monospace">CLASS ${c} DEFECT</text>`;
 
-      if (type === 'pth') {
+      if (type === 'bridging') {
+        const overhangLim = c === 3 ? '≤25% W | Heel ≥ G+T' : (c === 2 ? '≤50% W | Heel ≥ G+50%T' : '≤50% W | Wetted');
+        const shiftPx = c === 3 ? 4 : 9;
         return wrapStart + labels + divider +
-          // Acceptable PTH >= 75% fill
-          '<rect x="45" y="42" width="120" height="44" rx="2" fill="#14532d" stroke="#22c55e" stroke-width="1"/>' +
-          '<rect x="92" y="34" width="26" height="60" fill="#0f172a"/>' +
-          '<path d="M84,42 Q96,46 98,52 L98,86 L112,86 L112,52 Q114,46 126,42 L126,86 L84,86 Z" fill="#cbd5e1"/>' +
-          '<rect x="101" y="28" width="8" height="72" rx="1" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.6"/>' +
-          '<text x="45" y="106" fill="#94a3b8" font-size="9" font-family="monospace">Fill ≥75% | Src ≥330° | Dst ≥270°</text>' +
-          // Defect PTH < 50% fill
-          '<rect x="255" y="42" width="120" height="44" rx="2" fill="#14532d" stroke="#22c55e" stroke-width="1"/>' +
-          '<rect x="302" y="34" width="26" height="60" fill="#0f172a"/>' +
-          '<path d="M298,74 L332,74 L332,86 L298,86 Z" fill="#cbd5e1"/>' +
-          '<rect x="311" y="28" width="8" height="72" rx="1" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.6"/>' +
-          '<text x="255" y="106" fill="#fda4af" font-size="9" font-family="monospace">Insufficient Barrel Fill (&lt;75%)</text>' +
+          // Acceptable: 2 separated QFP gull-wing pads with intact solder mask dam
+          '<rect x="20" y="86" width="170" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="38" y="82" width="42" height="4" fill="#d97706"/><rect x="128" y="82" width="42" height="4" fill="#d97706"/>' +
+          '<rect x="86" y="81" width="36" height="5" fill="#15803d"/>' +
+          `<path d="M40,82 Q48,78 52,58 L66,58 Q70,78 78,82 Z" fill="#cbd5e1"/>` +
+          `<rect x="52" y="34" width="14" height="42" rx="2" fill="#94a3b8"/>` +
+          `<path d="M${130+shiftPx},82 Q${138+shiftPx},78 ${142+shiftPx},58 L${156+shiftPx},58 Q${160+shiftPx},78 ${168+shiftPx},82 Z" fill="#cbd5e1"/>` +
+          `<rect x="${142+shiftPx}" y="34" width="14" height="42" rx="2" fill="#94a3b8"/>` +
+          '<text x="104" y="75" text-anchor="middle" fill="#34d399" font-size="8" font-family="monospace">DAM</text>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${overhangLim}</text>` +
+          // Defect: Solder bridge shorting across adjacent leads
+          '<rect x="230" y="86" width="170" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="248" y="82" width="42" height="4" fill="#d97706"/><rect x="338" y="82" width="42" height="4" fill="#d97706"/>' +
+          '<path d="M250,82 Q262,54 314,58 Q366,54 378,82 Z" fill="#cbd5e1" stroke="#fb7185" stroke-width="1.5"/>' +
+          '<rect x="262" y="34" width="14" height="42" rx="2" fill="#94a3b8"/>' +
+          '<rect x="352" y="34" width="14" height="42" rx="2" fill="#94a3b8"/>' +
+          '<text x="314" y="51" text-anchor="middle" fill="#fb7185" font-size="8.5" font-weight="700" font-family="monospace">SHORT</text>' +
+          `<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">Bridge Across Non-Common Leads</text>` +
           wrapEnd;
       }
-      if (type === 'bga') {
-        return wrapStart + labels + divider +
-          '<rect x="55" y="34" width="100" height="12" rx="2" fill="#334155"/><rect x="55" y="80" width="100" height="10" rx="2" fill="#14532d"/>' +
-          '<circle cx="78" cy="63" r="15" fill="#cbd5e1"/><circle cx="78" cy="63" r="4" fill="#0f172a"/>' +
-          '<circle cx="130" cy="63" r="15" fill="#cbd5e1"/>' +
-          '<text x="55" y="106" fill="#94a3b8" font-size="9" font-family="monospace">Coalesced | Voids ≤25% Area</text>' +
-          '<rect x="265" y="34" width="100" height="12" rx="2" fill="#334155"/><rect x="265" y="80" width="100" height="10" rx="2" fill="#14532d"/>' +
-          '<circle cx="288" cy="63" r="15" fill="#cbd5e1"/><circle cx="288" cy="63" r="9" fill="#0f172a" stroke="#fb7185" stroke-width="1"/>' +
-          '<circle cx="340" cy="56" r="12" fill="#cbd5e1"/><ellipse cx="340" cy="76" rx="14" ry="6" fill="#94a3b8" stroke="#fb7185" stroke-width="1"/>' +
-          '<text x="250" y="106" fill="#fda4af" font-size="9" font-family="monospace">&gt;25% Void (Left) &amp; HiP (Right)</text>' +
-          wrapEnd;
-      }
+
       if (type === 'tombstone') {
+        const accLabel = c === 3 ? 'Flat | ≤25% W | 0 End Overhang' : 'Flat | ≤50% W Side Overhang';
+        const defLabel = c === 3 ? 'Tombstone or Billboarding = Defect' : 'Lifted End — Open Circuit';
         return wrapStart + labels + divider +
-          '<rect x="35" y="78" width="140" height="12" rx="2" fill="#14532d"/>' +
-          '<rect x="55" y="74" width="22" height="4" fill="#d97706"/><rect x="133" y="74" width="22" height="4" fill="#d97706"/>' +
-          '<rect x="64" y="54" width="82" height="20" rx="2" fill="#78350f" stroke="#cbd5e1" stroke-width="1.5"/>' +
-          '<path d="M55,74 Q64,74 64,58 L64,74 Z M155,74 Q146,74 146,58 L146,74 Z" fill="#e2e8f0"/>' +
-          '<text x="52" y="106" fill="#94a3b8" font-size="9" font-family="monospace">Seated Flat | Wetted Fillets</text>' +
-          '<rect x="245" y="78" width="140" height="12" rx="2" fill="#14532d"/>' +
-          '<rect x="265" y="74" width="22" height="4" fill="#d97706"/><rect x="343" y="74" width="22" height="4" fill="#d97706"/>' +
-          '<g transform="rotate(-76 276 74)"><rect x="274" y="56" width="52" height="18" rx="2" fill="#78350f" stroke="#fb7185" stroke-width="1.5"/></g>' +
-          '<path d="M265,74 Q274,74 276,62 L286,74 Z" fill="#e2e8f0"/>' +
-          '<text x="255" y="106" fill="#fda4af" font-size="9" font-family="monospace">Lifted End — Open Circuit</text>' +
+          // Acceptable: Chip seated flat across both pads
+          '<rect x="24" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="44" y="82" width="26" height="4" fill="#d97706"/><rect x="140" y="82" width="26" height="4" fill="#d97706"/>' +
+          '<rect x="56" y="58" width="98" height="24" rx="2" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>' +
+          '<rect x="56" y="58" width="12" height="24" fill="#cbd5e1"/><rect x="142" y="58" width="12" height="24" fill="#cbd5e1"/>' +
+          '<path d="M44,82 Q54,82 56,62 L56,82 Z M166,82 Q156,82 154,62 L154,82 Z" fill="#e2e8f0"/>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: Tombstoned chip standing vertically on one pad
+          '<rect x="234" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="254" y="82" width="26" height="4" fill="#d97706"/><rect x="350" y="82" width="26" height="4" fill="#d97706"/>' +
+          '<g transform="rotate(-78 268 82)"><rect x="266" y="60" width="56" height="20" rx="2" fill="#1e293b" stroke="#fb7185" stroke-width="1.5"/><rect x="266" y="60" width="10" height="20" fill="#cbd5e1"/><rect x="312" y="60" width="10" height="20" fill="#cbd5e1"/></g>' +
+          '<path d="M254,82 Q264,82 268,66 L280,82 Z" fill="#e2e8f0"/>' +
+          '<path d="M354,82 Q363,76 372,82 Z" fill="#94a3b8"/>' +
+          `<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">${defLabel}</text>` +
           wrapEnd;
       }
-      // Generic Solder Wetting / Fillet / Bridge schematic
+
+      if (type === 'cold') {
+        const accLabel = c === 1 ? 'Wetted <90° | Zero Cracks' : 'Concave <90° (SAC305 Matte OK)';
+        return wrapStart + labels + divider +
+          // Acceptable: Smooth concave fillet <90°
+          '<rect x="24" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="52" y="82" width="106" height="4" fill="#d97706"/>' +
+          '<path d="M56,82 Q88,80 98,46 L112,46 Q122,80 154,82 Z" fill="#cbd5e1"/>' +
+          '<rect x="100" y="30" width="10" height="56" rx="1" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.6"/>' +
+          '<text x="148" y="72" fill="#34d399" font-size="8.5" font-family="monospace">&lt;90°</text>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: Bulbous cold solder ball (>90°) with stress fracture crack
+          '<rect x="234" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="262" y="82" width="106" height="4" fill="#d97706"/>' +
+          '<path d="M282,82 Q266,54 315,50 Q364,54 348,82 Z" fill="#94a3b8" stroke="#fb7185" stroke-width="1.4"/>' +
+          '<rect x="310" y="30" width="10" height="56" rx="1" fill="#cbd5e1"/>' +
+          '<path d="M294,64 L308,58 L314,66 L326,59 L336,68" fill="none" stroke="#0f172a" stroke-width="2"/>' +
+          '<text x="358" y="68" fill="#fb7185" font-size="8.5" font-family="monospace">&gt;90°</text>' +
+          '<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">Cold Lump &amp; Stress Fracture</text>' +
+          wrapEnd;
+      }
+
+      if (type === 'wetting') {
+        const accLabel = c === 3 ? '100% Continuous Wetting (<90°)' : '≥95% Pad Wetted (<90° Edge)';
+        const defLabel = c === 3 ? 'Any Dewetting / Bare Cu = Defect' : 'Non-Wetting / Retracted Beads';
+        return wrapStart + labels + divider +
+          // Acceptable: Low feathered wetting angle across pad
+          '<rect x="24" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="44" y="81" width="122" height="5" fill="#d97706"/>' +
+          '<path d="M46,81 Q70,64 105,64 Q140,64 164,81 Z" fill="#cbd5e1"/>' +
+          '<text x="105" y="54" text-anchor="middle" fill="#34d399" font-size="8.5" font-family="monospace">Smooth Intermetallic Bond</text>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: Solder balled up leaving bare copper exposed
+          '<rect x="234" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="254" y="81" width="122" height="5" fill="#d97706"/>' +
+          '<path d="M266,81 Q254,54 282,54 Q306,54 294,81 Z" fill="#cbd5e1" stroke="#fb7185" stroke-width="1.3"/>' +
+          '<path d="M342,81 Q332,62 354,62 Q372,62 364,81 Z" fill="#cbd5e1" stroke="#fb7185" stroke-width="1.3"/>' +
+          '<text x="318" y="74" text-anchor="middle" fill="#fb7185" font-size="8" font-weight="700" font-family="monospace">BARE Cu</text>' +
+          `<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">${defLabel}</text>` +
+          wrapEnd;
+      }
+
+      if (type === 'bga') {
+        const voidR = c === 3 ? 3.5 : 6;
+        const accLabel = c === 3 ? 'Voids ≤25% (Aero Often <15%)' : 'Coalesced | Voids ≤25% Area';
+        return wrapStart + labels + divider +
+          // Acceptable BGA X-ray / side cross-section
+          '<rect x="44" y="34" width="122" height="12" rx="2" fill="#334155"/><rect x="44" y="84" width="122" height="12" rx="2" fill="#14532d"/>' +
+          `<circle cx="76" cy="65" r="16" fill="#cbd5e1"/><circle cx="76" cy="65" r="${voidR}" fill="#0f172a"/>` +
+          '<circle cx="134" cy="65" r="16" fill="#cbd5e1"/>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: >25% void on left ball + Head-in-Pillow on right ball
+          '<rect x="254" y="34" width="122" height="12" rx="2" fill="#334155"/><rect x="254" y="84" width="122" height="12" rx="2" fill="#14532d"/>' +
+          '<circle cx="286" cy="65" r="16" fill="#cbd5e1"/><circle cx="286" cy="65" r="10.5" fill="#0f172a" stroke="#fb7185" stroke-width="1.2"/>' +
+          '<circle cx="344" cy="57" r="12" fill="#cbd5e1"/><ellipse cx="344" cy="78" rx="15" ry="6.5" fill="#94a3b8" stroke="#fb7185" stroke-width="1.2"/>' +
+          '<line x1="330" y1="69" x2="358" y2="69" stroke="#fb7185" stroke-width="1.5"/>' +
+          '<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">&gt;25% Void (Left) &amp; HiP (Right)</text>' +
+          wrapEnd;
+      }
+
+      if (type === 'lifted') {
+        const accLabel = c === 3 ? 'Flat Bonded Pad | Clean Laminate' : 'Bonded Pad | Minor Margin Measle';
+        return wrapStart + labels + divider +
+          // Acceptable: Flat bonded copper pad on intact multi-layer FR-4
+          '<rect x="24" y="64" width="162" height="36" rx="3" fill="#14532d" stroke="#22c55e" stroke-width="1"/>' +
+          '<line x1="26" y1="76" x2="184" y2="76" stroke="#166534" stroke-width="1"/><line x1="26" y1="88" x2="184" y2="88" stroke="#166534" stroke-width="1"/>' +
+          '<rect x="64" y="59" width="82" height="5" fill="#f59e0b"/>' +
+          (c < 3 ? '<circle cx="42" cy="82" r="2.5" fill="#e2e8f0" opacity="0.6"/>' : '') +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: Peeled copper pad + internal delamination void/blister
+          '<rect x="234" y="64" width="162" height="36" rx="3" fill="#14532d" stroke="#22c55e" stroke-width="1"/>' +
+          '<path d="M270,64 L310,64 Q332,62 346,42" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>' +
+          '<ellipse cx="315" cy="82" rx="36" ry="7" fill="#fef08a" opacity="0.75" stroke="#fb7185" stroke-width="1.3"/>' +
+          '<text x="315" y="85" text-anchor="middle" fill="#991b1b" font-size="7.5" font-weight="700" font-family="monospace">DELAM</text>' +
+          '<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">Lifted Pad &amp; &gt;25% Blister</text>' +
+          wrapEnd;
+      }
+
+      if (type === 'mlcc') {
+        const accLabel = c === 3 ? 'Intact Ceramic | Zero Cracks' : 'Table 9-1 Center Nick Only OK';
+        return wrapStart + labels + divider +
+          // Acceptable MLCC cross-section showing alternating internal plates
+          '<rect x="24" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="44" y="82" width="24" height="4" fill="#d97706"/><rect x="142" y="82" width="24" height="4" fill="#d97706"/>' +
+          '<rect x="58" y="48" width="94" height="34" rx="2" fill="#a16207"/>' +
+          '<rect x="52" y="47" width="12" height="36" rx="1" fill="#cbd5e1"/><rect x="146" y="47" width="12" height="36" rx="1" fill="#cbd5e1"/>' +
+          '<g stroke="#fde68a" stroke-width="1.2"><line x1="64" y1="56" x2="128" y2="56"/><line x1="82" y1="64" x2="146" y2="64"/><line x1="64" y1="72" x2="128" y2="72"/></g>' +
+          '<path d="M44,82 Q52,82 52,60 L52,82 Z M166,82 Q158,82 158,60 L158,82 Z" fill="#e2e8f0"/>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: Classic 45° flex crack bridging internal plates
+          '<rect x="234" y="86" width="162" height="14" rx="2" fill="#14532d"/>' +
+          '<rect x="254" y="82" width="24" height="4" fill="#d97706"/><rect x="352" y="82" width="24" height="4" fill="#d97706"/>' +
+          '<rect x="268" y="48" width="94" height="34" rx="2" fill="#a16207" stroke="#fb7185" stroke-width="1.2"/>' +
+          '<rect x="262" y="47" width="12" height="36" rx="1" fill="#cbd5e1"/><rect x="356" y="47" width="12" height="36" rx="1" fill="#cbd5e1"/>' +
+          '<g stroke="#fde68a" stroke-width="1.2"><line x1="274" y1="56" x2="338" y2="56"/><line x1="292" y1="64" x2="356" y2="64"/><line x1="274" y1="72" x2="338" y2="72"/></g>' +
+          '<path d="M276,82 L292,68 L302,62 L316,48" fill="none" stroke="#0f172a" stroke-width="2.4"/>' +
+          '<path d="M276,82 L292,68 L302,62 L316,48" fill="none" stroke="#fb7185" stroke-width="0.9"/>' +
+          '<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">45° Flex Crack — Short Risk</text>' +
+          wrapEnd;
+      }
+
+      if (type === 'dendrite') {
+        const accLabel = c === 3 ? 'Verified SIR | GEIA-0005 L2C' : 'Clean Mask | Zero Dendrites';
+        return wrapStart + labels + divider +
+          // Acceptable: Clean adjacent pads, clear solder mask
+          '<rect x="24" y="34" width="162" height="66" rx="4" fill="#14532d"/>' +
+          '<rect x="44" y="48" width="38" height="38" rx="3" fill="#d97706"/><circle cx="63" cy="67" r="13" fill="#cbd5e1"/>' +
+          '<rect x="128" y="48" width="38" height="38" rx="3" fill="#d97706"/><circle cx="147" cy="67" r="13" fill="#cbd5e1"/>' +
+          '<text x="105" y="70" text-anchor="middle" fill="#34d399" font-size="8" font-family="monospace">CLEAN</text>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: Branched dendritic growth & tin whisker needles bridging pads
+          '<rect x="234" y="34" width="162" height="66" rx="4" fill="#14532d"/>' +
+          '<rect x="254" y="48" width="38" height="38" rx="3" fill="#d97706"/><circle cx="273" cy="67" r="13" fill="#cbd5e1"/>' +
+          '<rect x="338" y="48" width="38" height="38" rx="3" fill="#d97706"/><circle cx="357" cy="67" r="13" fill="#cbd5e1"/>' +
+          '<g stroke="#e2e8f0" stroke-width="1.3" fill="none">' +
+            '<path d="M292,66 L338,66"/><path d="M304,66 L298,56"/><path d="M304,66 L298,76"/>' +
+            '<path d="M316,66 L310,54"/><path d="M316,66 L310,78"/><path d="M328,66 L322,56"/><path d="M328,66 L322,76"/>' +
+            '<line x1="292" y1="56" x2="338" y2="74" stroke="#fb7185" stroke-width="1"/>' +
+          '</g>' +
+          '<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">Dendrite / Whisker Bridge</text>' +
+          wrapEnd;
+      }
+
+      if (type === 'fod') {
+        const accLabel = c === 3 ? '≤3/600mm² | ≤0.13mm | >0.13 Clear' : (c === 2 ? '≤5/600mm² | ≤0.13mm Captured' : 'Captured | Clearance Intact');
+        const defLabel = c === 3 ? 'Loose FOD or <0.13mm From Pad' : 'Loose Balls / >Limit = Defect';
+        return wrapStart + labels + divider +
+          // Acceptable: Captured micro-ball well away from copper pad
+          '<rect x="24" y="34" width="162" height="66" rx="4" fill="#14532d"/>' +
+          '<rect x="36" y="44" width="34" height="46" rx="3" fill="#d97706"/><rect x="42" y="50" width="22" height="34" fill="#cbd5e1"/>' +
+          '<circle cx="148" cy="66" r="3" fill="#e2e8f0" stroke="#34d399" stroke-width="0.9"/>' +
+          (c < 3 ? '<circle cx="128" cy="52" r="2.8" fill="#e2e8f0"/><circle cx="164" cy="80" r="2.8" fill="#e2e8f0"/>' : '') +
+          '<line x1="72" y1="66" x2="142" y2="66" stroke="#34d399" stroke-dasharray="3 2" stroke-width="1"/>' +
+          `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+          // Defect: Loose balls + ball sitting right against pad (<0.13 mm)
+          '<rect x="234" y="34" width="162" height="66" rx="4" fill="#14532d"/>' +
+          '<rect x="246" y="44" width="34" height="46" rx="3" fill="#d97706"/><rect x="252" y="50" width="22" height="34" fill="#cbd5e1"/>' +
+          '<circle cx="285" cy="66" r="4.5" fill="#e2e8f0" stroke="#fb7185" stroke-width="1.5"/>' +
+          '<circle cx="322" cy="52" r="4" fill="#e2e8f0" stroke="#fb7185" stroke-width="1"/>' +
+          '<circle cx="348" cy="74" r="5" fill="#e2e8f0" stroke="#fb7185" stroke-width="1"/>' +
+          '<circle cx="368" cy="56" r="3.5" fill="#e2e8f0" stroke="#fb7185" stroke-width="1"/>' +
+          `<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">${defLabel}</text>` +
+          wrapEnd;
+      }
+
+      // PTH Barrel Fill (Class-Specific Fill Depth & Wetting Callouts)
+      const fillTopY = c === 1 ? 66 : 52; // 50% fill for Class 1, >=75% fill for Class 2 & 3
+      const accLabel = c === 3 ? 'Fill ≥75% | Src ≥330° | Dst ≥270°' : (c === 2 ? 'Fill ≥75% | Src ≥270° | Dst ≥180°' : 'Wetting Evident | Src ≥270°');
+      const defLabel = c === 3 ? '<75% Fill or <270° Dest Wetting' : (c === 2 ? '<75% Fill or <180° Dest Wetting' : 'No Wetting / Open Barrel');
       return wrapStart + labels + divider +
-        '<rect x="35" y="78" width="140" height="12" rx="2" fill="#14532d"/>' +
-        '<rect x="60" y="74" width="90" height="4" fill="#d97706"/>' +
-        '<path d="M62,74 Q82,73 92,48 L118,48 Q128,73 148,74 Z" fill="#cbd5e1"/>' +
-        '<rect x="94" y="34" width="22" height="34" rx="2" fill="#94a3b8"/>' +
-        '<text x="48" y="106" fill="#94a3b8" font-size="9" font-family="monospace">Concave Fillet | Angle &lt;90°</text>' +
-        '<rect x="245" y="78" width="140" height="12" rx="2" fill="#14532d"/>' +
-        '<rect x="265" y="74" width="42" height="4" fill="#d97706"/><rect x="323" y="74" width="42" height="4" fill="#d97706"/>' +
-        '<path d="M275,74 Q285,46 315,52 Q345,46 355,74 Z" fill="#cbd5e1" stroke="#fb7185" stroke-width="1.5"/>' +
-        '<text x="254" y="106" fill="#fda4af" font-size="9" font-family="monospace">Short / Poor Wetting / &gt;90°</text>' +
+        // Acceptable PTH cross-section scaled to active class
+        '<rect x="38" y="42" width="134" height="50" rx="2" fill="#14532d" stroke="#22c55e" stroke-width="1"/>' +
+        '<rect x="88" y="38" width="34" height="58" fill="#0f172a"/>' +
+        '<rect x="84" y="40" width="42" height="4" fill="#d97706"/><rect x="84" y="90" width="42" height="4" fill="#d97706"/>' +
+        `<path d="M88,${fillTopY} Q105,${fillTopY+6} 122,${fillTopY} L122,92 L88,92 Z" fill="#cbd5e1"/>` +
+        '<rect x="100" y="28" width="10" height="76" rx="1" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.6"/>' +
+        `<text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">${accLabel}</text>` +
+        // Defect PTH cross-section
+        '<rect x="248" y="42" width="134" height="50" rx="2" fill="#14532d" stroke="#22c55e" stroke-width="1"/>' +
+        '<rect x="298" y="38" width="34" height="58" fill="#0f172a"/>' +
+        '<rect x="294" y="40" width="42" height="4" fill="#d97706"/><rect x="294" y="90" width="42" height="4" fill="#d97706"/>' +
+        '<path d="M298,82 L332,82 L332,92 L298,92 Z" fill="#cbd5e1" stroke="#fb7185" stroke-width="1"/>' +
+        '<rect x="310" y="28" width="10" height="76" rx="1" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.6"/>' +
+        `<text x="315" y="118" text-anchor="middle" fill="#fda4af" font-size="8.5" font-family="monospace">${defLabel}</text>` +
         wrapEnd;
     }
 
@@ -2418,10 +2865,13 @@
           </div>
         </div>
 
-        <!-- Inline SVG Geometry Schematic -->
+        <!-- Inline SVG Geometry Schematic (Mode- & Class-Specific) -->
         <div>
-          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">Pass / Fail Inspection Cross-Section</div>
-          ${buildGeometrySvg(item.diagramType)}
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Pass / Fail Inspection Cross-Section</span>
+            <span class="mono text-[10px] text-sky-300">Class ${state.activeClass} Geometry</span>
+          </div>
+          ${buildGeometrySvg(item.diagramType, state.activeClass)}
         </div>
 
         <!-- Class 1 / 2 / 3 Criteria Matrix -->
@@ -2606,12 +3056,76 @@
       });
     }
 
+    function renderDrawings() {
+      const z = DRAWING_ZONES[state.activeDwgZone] || DRAWING_ZONES.notes;
+      document.querySelectorAll('.dwg-zone').forEach(el => {
+        el.classList.toggle('active', el.dataset.dwgZone === state.activeDwgZone);
+      });
+      document.querySelectorAll('.dwg-pill').forEach(btn => {
+        const isAct = btn.dataset.dwgZone === state.activeDwgZone;
+        btn.className = isAct
+          ? 'dwg-pill px-2 py-2 rounded-lg text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40'
+          : 'dwg-pill px-2 py-2 rounded-lg text-[11px] font-medium bg-slate-900 text-slate-300 border border-slate-700';
+      });
+
+      document.getElementById('dwgInspectorPanel').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">${z.badge}</span>
+          <a href="${z.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 inline-flex items-center gap-1">
+            <span>Reference</span><i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+        <h3 class="text-sm sm:text-base font-bold text-slate-100">${z.title}</h3>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-200 mb-0.5">What It Controls</div>
+            <p class="text-slate-300 leading-relaxed">${z.whatItIs}</p>
+          </div>
+          <div class="rounded-xl bg-emerald-950/25 border border-emerald-500/25 p-3">
+            <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold mb-1">How a New Tech Reads It</div>
+            <p class="text-emerald-100/90 leading-relaxed">${z.howToRead}</p>
+          </div>
+          <div class="rounded-xl bg-amber-950/25 border border-amber-500/25 p-3">
+            <div class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold mb-1">Common Audit Pitfall</div>
+            <p class="text-amber-100/90 leading-relaxed">${z.pitfall}</p>
+          </div>
+          <div class="mono text-[10px] text-slate-400 pt-1">Governing Standard: <span class="text-slate-200">${z.std}</span></div>
+        </div>
+      `;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filteredSyms = DRAWING_SYMBOLS.filter(s => !q || [s.sym, s.name, s.desc].join(' ').toLowerCase().includes(q));
+      document.getElementById('dwgSymbolsGrid').innerHTML = filteredSyms.map(s => `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-3.5 flex flex-col gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="mono text-sm font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/30">${s.sym}</span>
+            <h4 class="text-xs font-bold text-slate-100">${s.name}</h4>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('') || '<div class="col-span-full text-xs text-slate-400 p-4 text-center">No drawing symbols match your search.</div>';
+
+      document.getElementById('dwgCheckProgress').textContent = `${state.checkedDwgSteps.size} / ${DRAWING_CHECKLIST.length} Checked`;
+      document.getElementById('dwgChecklist').innerHTML = DRAWING_CHECKLIST.map((step, i) => {
+        const done = state.checkedDwgSteps.has(i);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${done ? 'bg-emerald-950/25 border-emerald-500/35 text-emerald-200' : 'bg-slate-900/70 border-slate-800 text-slate-200 hover:border-slate-700'}">
+            <input type="checkbox" data-dwg-step="${i}" ${done ? 'checked' : ''} class="mt-0.5 rounded accent-emerald-400 w-4 h-4 shrink-0" />
+            <span class="text-xs leading-relaxed ${done ? 'line-through opacity-80' : ''}"><strong>Step ${i + 1}:</strong> ${step}</span>
+          </label>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
     function renderAll() {
       const meta = CLASS_META[state.activeClass];
       document.getElementById('classBannerText').innerHTML = `<strong>${meta.label}</strong> — ${meta.desc}`;
       renderAtlas();
       renderAs9100();
       renderStandardsAndDocs();
+      renderDrawings();
       evaluateChecker();
     }
 
@@ -2649,6 +3163,7 @@
       renderAtlas();
       renderAs9100();
       renderStandardsAndDocs();
+      renderDrawings();
     });
     clearSearchBtn.addEventListener('click', () => {
       searchInput.value = '';
@@ -2932,6 +3447,30 @@
         renderStandardsAndDocs();
         showToast('Removed document from Local Vault');
       }
+    });
+
+    // Interactive Blueprint Zone & Checklist Handlers
+    document.querySelectorAll('[data-dwg-zone]').forEach(el => {
+      el.addEventListener('click', () => {
+        state.activeDwgZone = el.dataset.dwgZone;
+        renderDrawings();
+      });
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          state.activeDwgZone = el.dataset.dwgZone;
+          renderDrawings();
+        }
+      });
+    });
+
+    document.addEventListener('change', e => {
+      const cb = e.target.closest('[data-dwg-step]');
+      if (!cb) return;
+      const idx = Number(cb.dataset.dwgStep);
+      if (cb.checked) state.checkedDwgSteps.add(idx);
+      else state.checkedDwgSteps.delete(idx);
+      renderDrawings();
     });
 
     // Initial render
