@@ -1,0 +1,186 @@
+{
+  "version": "2026-12-01",
+  "standard": "SAE AS9100 Rev D (2016)",
+  "clauses": [
+    {
+      "clause": "8.1.3",
+      "plainTip": "Shop-Floor Takeaway: Always ask \"could this hidden defect hurt a flight-critical system?\" Report safety hazards and questionable hardware immediately rather than assuming someone else will catch it.",
+      "title": "Product Safety",
+      "summary": "Plan, implement, and control processes to assure product safety throughout the product life cycle—covering hazard identification, safety-critical items, safety event reporting, and personnel awareness (7.3).",
+      "pcbaMapping": "Prevents catastrophic avionics/flight-control failures from latent PCBA defects such as MLCC flex-crack shorts, tin whiskers, dendritic shorts, and thermal runaway.",
+      "ia9100Note": "Coordination draft elevates current NOTE items (hazard analysis, safety event communication) to mandatory \"shall\" requirements.",
+      "linkedFailures": [
+        "mlcc-cracking",
+        "tin-whiskers-dendrites"
+      ],
+      "source": {
+        "title": "PQB AS9100D Requirements",
+        "url": "https://www.pqbweb.eu/page-as9100d-2016-requirements-aerospace-quality-management-systems.php"
+      }
+    },
+    {
+      "clause": "8.1.4",
+      "plainTip": "Shop-Floor Takeaway: Watch for mismatched date codes, sanded/re-marked IC tops, bent/re-tinned leads, or missing manufacturer traceability. Quarantine suspect parts immediately—never send them back to a broker.",
+      "title": "Prevention of Counterfeit Parts",
+      "summary": "Plan, implement, and control processes to prevent counterfeit or suspect counterfeit parts from entering delivered hardware: OCM/OEM/authorized sourcing, obsolescence monitoring, traceability, test/verification, and quarantine/reporting.",
+      "pcbaMapping": "Mitigates remarked/blacktopped ICs, salvaged/re-tinned MLCCs with degraded solderability, cloned FPGAs, and brokered parts with altered electrical or thermal specs.",
+      "ia9100Note": "Draft elevates counterfeit prevention NOTE items into mandatory controls; aligns with IAQG SCMH 3.5 (Rev B) and FAA AC 21-29D.",
+      "linkedFailures": [
+        "dewetting-nonwetting",
+        "tin-whiskers-dendrites"
+      ],
+      "source": {
+        "title": "NASA Counterfeit Training Handout (PDF)",
+        "url": "https://mttc.jpl.nasa.gov/pdf/NASA_Counterfeit_Training_unlimited_distribution_handout.pdf"
+      }
+    },
+    {
+      "clause": "8.5.1",
+      "plainTip": "Shop-Floor Takeaway: Follow the exact work instruction revision on the traveler, keep your bench spotless of FOD (clipped leads, wire bits, stray screws), and inspect to the specified IPC Class.",
+      "title": "Control of Production & FOD Prevention",
+      "summary": "Execute production under controlled conditions including work instructions (a), human error prevention (g), workmanship criteria (i), accountability for split lots/scrap (j), key characteristics (k), and FOD prevention, detection, and removal (o).",
+      "pcbaMapping": "Directly controls tombstoning, wrong-part/polarity placement (poka-yoke feeders/AOI), solder bridging, solder balls, clipped leads, and IPC-A-610J / J-STD-001J Class 3 workmanship.",
+      "ia9100Note": "IA9100 draft strengthens FOD prevention explicitly in operational planning (8.1k) alongside IAQG 9146.",
+      "linkedFailures": [
+        "solder-bridging",
+        "tombstoning",
+        "solder-balls-fod",
+        "mlcc-cracking"
+      ],
+      "source": {
+        "title": "IAQG SCMH Make Guidance",
+        "url": "https://scmh.iaqg.org/scmh-make/"
+      }
+    },
+    {
+      "clause": "8.5.1.1",
+      "plainTip": "Shop-Floor Takeaway: Before using a soldering iron, microscope reticle, caliper, or AOI program, verify its calibration sticker or software recipe revision is current and validated.",
+      "title": "Control of Equipment, Tools & Software Programs",
+      "summary": "Validate and maintain production equipment, tooling, and automated software programs prior to release; define storage and periodic preservation checks for stored tooling.",
+      "pcbaMapping": "Governs SMT pick-and-place recipes, reflow oven thermal profiles, solder paste stencils, wave/selective fixtures, and AOI/AXI/ICT/FCT automated inspection software.",
+      "ia9100Note": "Pair with upcoming IA9100 Clause 7.1.7 Information Security to protect Gerber files, test scripts, and golden-board programs.",
+      "linkedFailures": [
+        "solder-bridging",
+        "tombstoning"
+      ],
+      "source": {
+        "title": "PQB AS9100D Requirements",
+        "url": "https://www.pqbweb.eu/page-as9100d-2016-requirements-aerospace-quality-management-systems.php"
+      }
+    },
+    {
+      "clause": "8.5.1.2",
+      "plainTip": "Shop-Floor Takeaway: Soldering and conformal coating are \"special processes\" because you cannot see every internal bond afterward. Only IPC-certified (CIS) operators using approved thermal profiles may perform them.",
+      "title": "Validation & Control of Special Processes",
+      "summary": "For processes whose output cannot be fully verified by subsequent monitoring/measurement, establish review/approval criteria, equipment/facility approval, operator qualification, monitoring methods, and retained records.",
+      "pcbaMapping": "Covers reflow/wave/hand soldering (IPC J-STD-001JS), conformal coating/staking/potting (NASA-STD-8739.1B / IPC-CC-830), and ionic cleanliness where cold joints, BGA HiP, or trapped flux cannot be verified visually alone.",
+      "ia9100Note": "Requires certified IPC specialists (CIS) and qualified process objective evidence under J-STD-001J Section 8.",
+      "linkedFailures": [
+        "cold-fractured-joint",
+        "dewetting-nonwetting",
+        "bga-hip-voiding",
+        "pth-barrel-fill",
+        "tin-whiskers-dendrites"
+      ],
+      "source": {
+        "title": "i-TECH AS9100D Contract Manufacturing Guide",
+        "url": "https://itecheservices.com/blogs/as9100d-vs-iso-9001-contract-manufacturer"
+      }
+    },
+    {
+      "clause": "8.5.2",
+      "plainTip": "Shop-Floor Takeaway: Protect your Acceptance Authority Media (inspection stamp, badge, or e-signature)—never let anyone else use your stamp, and never sign off work you did not personally inspect.",
+      "title": "Identification, Traceability & AAM",
+      "summary": "Maintain unique identification, configuration control (actual vs. required), inspection/test status, strict control of Acceptance Authority Media (AAM: stamps, e-signatures, passwords), and traceability records.",
+      "pcbaMapping": "Links each serialized PCBA Device History Record (DHR) to Gerber/BOM revision, bare-board lot, component manufacturer date/lot codes, solder paste batch, and operator/inspector AAM sign-offs.",
+      "ia9100Note": "IAQG SCMH 3.12 provides free AAM audit checklists and stamp control templates.",
+      "linkedFailures": [
+        "bga-hip-voiding",
+        "pth-barrel-fill"
+      ],
+      "source": {
+        "title": "IAQG SCMH Make (3.12 AAM)",
+        "url": "https://scmh.iaqg.org/scmh-make/"
+      }
+    },
+    {
+      "clause": "8.5.4",
+      "plainTip": "Shop-Floor Takeaway: Wear a tested ESD wrist strap/smock before touching any PCBA, check Humidity Indicator Cards on dry-packed BGAs/ICs, and verify solder paste or epoxy is within its shelf-life date.",
+      "title": "Preservation (ESD, MSL & Shelf-Life)",
+      "summary": "Preserve outputs through cleaning, FOD removal, special handling/storage for sensitive items, safety cautions, shelf-life/FIFO stock rotation, and hazardous material controls.",
+      "pcbaMapping": "Enforces ANSI/ESD S20.20-2021 grounding/ionizers, J-STD-033D dry-pack/baking for Moisture Sensitivity Level (MSL) ICs/BGAs to prevent popcorning & delamination, and solder paste/adhesive shelf-life.",
+      "ia9100Note": "Directly tied to FAA AC 20-154A receiving inspection sections 7.6.10 (ESD) and 7.6.13 (shelf-life).",
+      "linkedFailures": [
+        "dewetting-nonwetting",
+        "bga-hip-voiding",
+        "lifted-pad-delamination",
+        "tin-whiskers-dendrites",
+        "solder-balls-fod"
+      ],
+      "source": {
+        "title": "FAA AC 20-154A Receiving Inspection (PDF)",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-154A.pdf"
+      }
+    },
+    {
+      "clause": "8.6 / 8.5.1.3",
+      "plainTip": "Shop-Floor Takeaway: Never ship or advance a board until every planned inspection (AOI, X-ray, ICT, final visual) is signed off—and verify a First Article Inspection (AS9102C) is completed for new builds or process changes.",
+      "title": "Release of Products & AS9102C FAI",
+      "summary": "Verify conformity at planned stages prior to release; retain evidence of conformity and release authority. Perform Production Process Verification (8.5.1.3) via representative First Article Inspection (AS9102C Forms 1–3) and re-accomplish on design/process/tooling changes.",
+      "pcbaMapping": "Governs final AOI/AXI/ICT/FCT sign-off, Certificate of Conformance (CoC), and AS9102C FAIR documenting BOM, special processes, and dimensional/electrical characteristics before serial PCBA shipment.",
+      "ia9100Note": "IA9100 draft clarifies 8.5.1.3 Production Process Verification encompasses more than FAI alone.",
+      "linkedFailures": [
+        "cold-fractured-joint",
+        "bga-hip-voiding",
+        "pth-barrel-fill"
+      ],
+      "source": {
+        "title": "SAE AS9102C Official Standard Page",
+        "url": "https://www.sae.org/standards/as9102c-aerospace-series-first-article-inspection-requirements"
+      }
+    },
+    {
+      "clause": "8.7",
+      "plainTip": "Shop-Floor Takeaway: If you find a defect, stop—tag it, segregate it in the locked MRB/quarantine cage, and log an NCR. Rework restores to print (IPC-7711D); Repair (IPC-7721D) requires engineering/customer approval first.",
+      "title": "Control of Nonconforming Outputs & MRB",
+      "summary": "Identify, segregate, and control nonconforming hardware (including suspect counterfeit parts). Maintain MRB disposition authority, timely customer notification for delivered escapes, design-authority/customer approval for Use-As-Is or Repair, physical mutilation of Scrap, and mandatory re-verification after correction.",
+      "pcbaMapping": "Controls red-tag quarantine of defective PCBAs, distinguishes IPC-7711D Rework (restores to drawing) vs. IPC-7721D Repair (requires design/customer MRB approval), and prohibits returning counterfeit parts to brokers.",
+      "ia9100Note": "Supported by IAQG SCMH 3.3 (MRB templates) and SCMH 3.13 / 9147 (unsalvageable scrap mutilation).",
+      "linkedFailures": [
+        "solder-bridging",
+        "tombstoning",
+        "cold-fractured-joint",
+        "dewetting-nonwetting",
+        "bga-hip-voiding",
+        "lifted-pad-delamination",
+        "mlcc-cracking",
+        "solder-balls-fod",
+        "pth-barrel-fill"
+      ],
+      "source": {
+        "title": "IAQG 9100 Clarification Table (PDF)",
+        "url": "https://iaqg.org/wp-content/uploads/2023/04/9100-2016-Series-Clarification-Table-2024-02-12.pdf"
+      }
+    },
+    {
+      "clause": "10.2",
+      "plainTip": "Shop-Floor Takeaway: Good root cause analysis fixes the process, not just the part—look for human-factor triggers (lighting, fatigue, unclear instructions, feeder setup) so the same defect cannot happen again.",
+      "title": "Nonconformity, Corrective Action & Human Factors",
+      "summary": "Contain and correct nonconformities; determine root causes (explicitly including human factors); check for similar nonconformities; implement and verify effectiveness; flow down SCARs to external providers (10.2.1g); escalate overdue/ineffective actions (10.2.1h).",
+      "pcbaMapping": "Drives 8D / 5-Why / IAQG 9136 root cause analysis for PCBA escapes—addressing operator fatigue, ambiguous work instructions, or AAM misuse alongside reflow/stencil drift—and supplier SCARs for defective bare PCBs.",
+      "ia9100Note": "IAQG SCMH 3.6 (Rev E, May 2025) provides free Human Factors in Manufacturing guidance.",
+      "linkedFailures": [
+        "tombstoning",
+        "cold-fractured-joint",
+        "lifted-pad-delamination",
+        "mlcc-cracking",
+        "solder-balls-fod",
+        "pth-barrel-fill"
+      ],
+      "source": {
+        "title": "IAQG 9136 Root Cause Analysis Overview",
+        "url": "https://scmh.iaqg.org/standard/9136-root-cause-analysis-and-problem-solving/"
+      }
+    }
+  ]
+}

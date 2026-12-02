@@ -1,0 +1,1022 @@
+{
+  "version": "2026-12-01",
+  "imageLibrary": {
+    "bga_c1c2_acceptable": "images/reference/bga_c1c2_acceptable.jpg",
+    "bga_voiding": "images/reference/bga_voiding.jpg",
+    "bga_voiding_acceptable": "images/reference/bga_voiding_acceptable.jpg",
+    "bga_voiding_desirable": "images/reference/bga_voiding_desirable.jpg",
+    "bridging": "images/reference/bridging.jpg",
+    "bridging_acceptable": "images/reference/bridging_acceptable.jpg",
+    "bridging_desirable": "images/reference/bridging_desirable.jpg",
+    "cold_c1_acceptable": "images/reference/cold_c1_acceptable.jpg",
+    "cold_joint": "images/reference/cold_joint.jpg",
+    "cold_joint_acceptable": "images/reference/cold_joint_acceptable.jpg",
+    "cold_joint_desirable": "images/reference/cold_joint_desirable.jpg",
+    "dendrites": "images/reference/dendrites.jpg",
+    "dendrites_acceptable": "images/reference/dendrites_acceptable.jpg",
+    "dendrites_c1_acceptable": "images/reference/dendrites_c1_acceptable.jpg",
+    "dendrites_desirable": "images/reference/dendrites_desirable.jpg",
+    "dewetting": "images/reference/dewetting.jpg",
+    "dewetting_acceptable": "images/reference/dewetting_acceptable.jpg",
+    "dewetting_c1c2_acceptable": "images/reference/dewetting_c1c2_acceptable.jpg",
+    "dewetting_desirable": "images/reference/dewetting_desirable.jpg",
+    "lifted_c1_acceptable": "images/reference/lifted_c1_acceptable.jpg",
+    "lifted_pad": "images/reference/lifted_pad.jpg",
+    "lifted_pad_acceptable": "images/reference/lifted_pad_acceptable.jpg",
+    "lifted_pad_desirable": "images/reference/lifted_pad_desirable.jpg",
+    "mlcc_c1_acceptable": "images/reference/mlcc_c1_acceptable.jpg",
+    "mlcc_crack": "images/reference/mlcc_crack.jpg",
+    "mlcc_crack_acceptable": "images/reference/mlcc_crack_acceptable.jpg",
+    "mlcc_crack_desirable": "images/reference/mlcc_crack_desirable.jpg",
+    "pth_c1_acceptable_50": "images/reference/pth_c1_acceptable_50.jpg",
+    "pth_c2_acceptable_200": "images/reference/pth_c2_acceptable_200.jpg",
+    "pth_fill": "images/reference/pth_fill.jpg",
+    "pth_fill_acceptable": "images/reference/pth_fill_acceptable.jpg",
+    "pth_fill_desirable": "images/reference/pth_fill_desirable.jpg",
+    "solder_balls": "images/reference/solder_balls.jpg",
+    "solder_balls_acceptable": "images/reference/solder_balls_acceptable.jpg",
+    "solder_balls_c2_acceptable": "images/reference/solder_balls_c2_acceptable.jpg",
+    "solder_balls_c3_near_defect": "images/reference/solder_balls_c3_near_defect.jpg",
+    "solder_balls_desirable": "images/reference/solder_balls_desirable.jpg",
+    "tombstone_billboard": "images/reference/tombstone_billboard.jpg",
+    "tombstoning": "images/reference/tombstoning.jpg",
+    "tombstoning_acceptable": "images/reference/tombstoning_acceptable.jpg",
+    "tombstoning_desirable": "images/reference/tombstoning_desirable.jpg"
+  },
+  "pcbaZones": {
+    "qfp": {
+      "ref": "U1 // QFP-100",
+      "title": "Fine-Pitch QFP Integrated Circuit (Gull-Wing Leads)",
+      "desc": "Optical / AOI inspection targets: lead-to-lead bridging, heel/toe fillet wetting, and cold or fractured gull-wing solder joints.",
+      "failureIds": [
+        "solder-bridging",
+        "cold-fractured-joint",
+        "dewetting-nonwetting"
+      ]
+    },
+    "bga": {
+      "ref": "U2 // BGA-256",
+      "title": "Ball Grid Array Processor (Area Array / X-Ray)",
+      "desc": "2D & oblique 3D AXI inspection targets: internal solder ball voiding (≤25% IPC baseline), Head-in-Pillow (HiP), pad wetting, and trapped flux ECM.",
+      "failureIds": [
+        "bga-hip-voiding",
+        "dewetting-nonwetting",
+        "tin-whiskers-dendrites"
+      ]
+    },
+    "pth": {
+      "ref": "J1 // PTH HEADER",
+      "title": "Through-Hole Avionics Connector & Plated Barrels",
+      "desc": "Source & destination side inspection targets: vertical barrel fill (≥75%), circumferential wetting (330°/270° Class 3), and lead solder fractures.",
+      "failureIds": [
+        "pth-barrel-fill",
+        "cold-fractured-joint",
+        "dewetting-nonwetting"
+      ]
+    },
+    "passives": {
+      "ref": "R14 / C22 // SMD CHIPS",
+      "title": "SMD Chip Resistors (0402–0805) & MLCC Capacitors",
+      "desc": "Passive component inspection targets: tombstoning/drawbridging, ceramic flex cracking & termination chip-outs, and nearby solder balls.",
+      "failureIds": [
+        "tombstoning",
+        "mlcc-cracking",
+        "solder-balls-fod"
+      ]
+    },
+    "laminate": {
+      "ref": "FR-4 // SUBSTRATE & LANDS",
+      "title": "PCB Laminate, Copper Pads & Routing Traces",
+      "desc": "Bare-board & rework inspection targets: lifted copper lands, fiberglass measling/delamination, and inter-trace dendritic growth.",
+      "failureIds": [
+        "lifted-pad-delamination",
+        "tin-whiskers-dendrites"
+      ]
+    },
+    "surface": {
+      "ref": "BOARD // MASK & FOD",
+      "title": "Solder Mask Surface, Cleanliness & FOD Zone",
+      "desc": "AS9100D 8.5.1o & J-STD-001J cleanliness targets: loose or captured solder balls, splatter, conductive FOD, and electrochemical migration.",
+      "failureIds": [
+        "solder-balls-fod",
+        "tin-whiskers-dendrites"
+      ]
+    },
+    "all": {
+      "ref": "FULL PCBA",
+      "title": "All PCBA Failure Modes (10 Visual References)",
+      "desc": "Complete IPC-A-610J / J-STD-001J failure catalog across all assembly zones with Desirable, Acceptable, and Failure imagery.",
+      "failureIds": null
+    }
+  },
+  "classMeta": {
+    "1": {
+      "label": "IPC Class 1",
+      "desc": "General Electronic Products — primary requirement is functional completion of assembly."
+    },
+    "2": {
+      "label": "IPC Class 2",
+      "desc": "Dedicated Service Electronic Products — continued performance and extended life; cosmetic imperfections allowed if reliability is unaffected."
+    },
+    "3": {
+      "label": "IPC Class 3",
+      "desc": "High-Reliability / Aerospace & Defense — continuous performance on demand, zero unverified wetting, strictest overhang & FOD limits."
+    }
+  },
+  "failureModes": [
+    {
+      "id": "solder-bridging",
+      "code": "IPC-610J §5.2.7 / §8.3.5",
+      "name": "Solder Bridging (Fine-Pitch QFP / Gull-Wing)",
+      "category": "Solder Joint",
+      "imagesByClass": {
+        "1": {
+          "desirable": "bridging_desirable",
+          "acceptable": "bridging_acceptable",
+          "defect": "bridging"
+        },
+        "2": {
+          "desirable": "bridging_desirable",
+          "acceptable": "bridging_acceptable",
+          "defect": "bridging"
+        },
+        "3": {
+          "desirable": "bridging_desirable",
+          "acceptable": "bridging_acceptable",
+          "defect": "bridging"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: Centered gull-wing leads with symmetrical concave fillets and intact green solder mask dams.",
+          "acceptable": "Class 1 Acceptable: Lead shifted laterally up to ~45% of lead width W (≤50% W limit) with continuous solder fillet and zero bridging.",
+          "defect": "Class 1 Defect: Solder bridge short-circuiting adjacent non-common gull-wing leads."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: Centered gull-wing leads with symmetrical concave fillets and intact green solder mask dams.",
+          "acceptable": "Class 2 Acceptable: Lateral side overhang ≤50% W with continuous wetted heel fillet (≥ G + 50%T) and zero bridging.",
+          "defect": "Class 2 Defect: Solder bridge short-circuiting adjacent non-common gull-wing leads."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: Centered gull-wing leads with symmetrical concave fillets (heel ≥ G + T) and crisp solder mask dams.",
+          "acceptable": "Class 3 Acceptable: Tightened lateral overhang ≤25% W with clean separation and full heel/toe wetting.",
+          "defect": "Class 3 Defect: ~45% lateral side overhang exceeds the strict ≤25% W Class 3 limit (even without a bridge; any bridge is also a Defect)."
+        }
+      },
+      "inspectionMethod": "Optical Microscope (10x–40x) / Automated Optical Inspection (AOI)",
+      "summary": "Unintended metallic solder connection short-circuiting adjacent non-common gull-wing leads, pads, or conductors.",
+      "plainEnglish": "A solder bridge happens when melted solder accidentally flows across the gap between two neighboring metal legs (leads) or copper pads that are supposed to stay electrically separate. Think of it like a tiny metal wire short-circuiting two pins together.",
+      "whyItMatters": "Even a hair-thin solder bridge creates an immediate electrical short circuit. When the board is powered on, it can cause erratic signals, blown fuses, or permanent burnout of expensive avionics ICs.",
+      "howToSpot": "Tilt the board at 30°–45° under 10x–40x microscope lighting and scan the narrow gaps between every fine-pitch leg. Look for a continuous silver web connecting two pins, and verify that the green solder mask divider (dam) between pads is clearly visible.",
+      "severityByClass": {
+        "1": "Defect",
+        "2": "Defect",
+        "3": "Defect"
+      },
+      "criteria": {
+        "1": "Defect for any bridge connecting non-common conductors. Gull-wing lateral side overhang acceptable up to ≤50% of lead width (W).",
+        "2": "Defect for any bridge. Side overhang ≤50% W; minimum heel fillet height G + 50%T (G = solder thickness, T = lead thickness).",
+        "3": "Defect for any bridge or ambiguous wetting. Side overhang tightened to ≤25% W; minimum heel fillet height G + T."
+      },
+      "rootCauses": [
+        "Excessive solder paste volume or stencil aperture smearing between fine-pitch pads",
+        "Missing or damaged solder mask dams between adjacent leads",
+        "SMT component placement shift or excessive placement Z-force (\"squish\")",
+        "Improper reflow preheat/soak causing solder paste slump"
+      ],
+      "rework": "IPC-7711D Proc. 6.1.3 (Draw Off), Proc. 6.1.4 (Respread), or Proc. 6.1.4.1 (Braid Method). If lead damaged: Proc. 3.6.x/3.7.x removal & 5.5.x installation.",
+      "as9100Clauses": [
+        "8.5.1",
+        "8.5.1.1",
+        "8.5.1.2",
+        "8.7"
+      ],
+      "diagramType": "bridging",
+      "realPhotoGallery": {
+        "org": "Bob Willis / NASA OSMA",
+        "title": "Robotic Soldering, Inspection & Defect Guide (PDF) + NASA Pictorial Reference",
+        "note": "Real high-magnification optical photos of fine-pitch solder bridging and acceptable gull-wing fillets.",
+        "url": "https://www.bobwillis.co.uk/wp-content/uploads/2023/11/Robotic-Soldering-Final-Master-Copy-Nov-10-2023.pdf"
+      },
+      "sources": [
+        {
+          "title": "IPC-7711D/7721D Official TOC (PDF)",
+          "url": "https://www.electronics.org/TOC/IPC-7711D-7721D_TOC.pdf"
+        },
+        {
+          "title": "IPC J-STD-001 Class 1–3 Quantitative Criteria",
+          "url": "https://pcbark.com/blog/j-std-001/"
+        },
+        {
+          "title": "IPC-A-610 Class 3 Inspection Guide",
+          "url": "https://www.pcbcart.com/article/content/ipc-610-class-3-inspection.html"
+        }
+      ],
+      "realPhotoPath": "images/real/solder-bridging.jpg"
+    },
+    {
+      "id": "tombstoning",
+      "code": "IPC-610J §8.3.2",
+      "name": "Tombstoning / Drawbridging (SMD Chip 0402–0805)",
+      "category": "Solder Joint",
+      "imagesByClass": {
+        "1": {
+          "desirable": "tombstoning_desirable",
+          "acceptable": "tombstone_billboard",
+          "defect": "tombstoning"
+        },
+        "2": {
+          "desirable": "tombstoning_desirable",
+          "acceptable": "tombstone_billboard",
+          "defect": "tombstoning"
+        },
+        "3": {
+          "desirable": "tombstoning_desirable",
+          "acceptable": "tombstoning_acceptable",
+          "defect": "tombstone_billboard"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: Chip component seated flat and centered on both pads with symmetrical concave fillets.",
+          "acceptable": "Class 1 Acceptable: Chip mounted on its side (billboarding) with both terminations wetted and functional electrical contact.",
+          "defect": "Class 1 Defect: Tombstoned chip standing upright off one pad (open circuit)."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: Chip component seated flat and centered on both pads with symmetrical concave fillets.",
+          "acceptable": "Class 2 Acceptable / Process Indicator: Minor billboarding or ≤50% side overhang with wetted terminations on both pads.",
+          "defect": "Class 2 Defect: Tombstoned chip lifted off the second solder pad (open circuit)."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: Chip component seated flat and centered on both pads with symmetrical concave fillets.",
+          "acceptable": "Class 3 Acceptable: Seated flat with ≤25% side overhang, zero end overhang, and full termination wetting.",
+          "defect": "Class 3 Defect: Billboarding (chip mounted on side) and tombstoning are both Defects at Class 3."
+        }
+      },
+      "inspectionMethod": "Optical Microscope / 3D AOI",
+      "summary": "Surface-mount chip resistor or capacitor lifts vertically off one pad during reflow, creating an open circuit.",
+      "plainEnglish": "Tombstoning (also called drawbridging) is when a tiny rectangular chip resistor or capacitor stands straight up on one end like a tombstone instead of lying flat across both pads. One end solders down while the other end floats in the air.",
+      "whyItMatters": "Because one end of the component is completely disconnected from the circuit board, the circuit is broken (open). The assembly will fail electrical test or lose a critical filter/bias function.",
+      "howToSpot": "Look across the board at a low oblique angle—a tombstoned chip sticks up vertically above neighboring flat parts, and you will see an empty, unused silver solder pad right next to the standing chip.",
+      "severityByClass": {
+        "1": "Defect",
+        "2": "Defect",
+        "3": "Defect"
+      },
+      "criteria": {
+        "1": "Defect (tombstoning / missing connection). Termination side overhang ≤50% of termination width (W).",
+        "2": "Defect (tombstoning). Billboarding (mounted on side) may be a Process Indicator depending on termination style. Side overhang ≤50% W.",
+        "3": "Defect for both tombstoning and billboarding. Side overhang ≤25% W with zero end overhang off the solder land."
+      },
+      "rootCauses": [
+        "Asymmetric thermal mass across pads (e.g., one pad connected directly to a ground plane without thermal relief spokes)",
+        "Uneven solder paste deposits causing unequal wetting surface tension at liquidus",
+        "Pick-and-place component offset or excessively rapid reflow ramp rate"
+      ],
+      "rework": "IPC-7711D Proc. 3.3.1–3.3.3 (Chip Removal via bifurcated tip, tweezer, or hot air), Proc. 4.1.x/4.4.1 (Land Prep), and Proc. 5.3.1–5.3.2 (Chip Installation).",
+      "as9100Clauses": [
+        "8.5.1",
+        "8.5.1.1",
+        "8.7",
+        "10.2"
+      ],
+      "diagramType": "tombstone",
+      "realPhotoGallery": {
+        "org": "Indium Corporation",
+        "title": "Tombstoning vs. Head-in-Pillow Solder Defects Photo Guide",
+        "note": "Real SMT production photographs illustrating chip tombstoning, uneven wetting, and pad-design root causes.",
+        "url": "https://www.indium.com/blog/head-in-pillow-vs-tombstoning-understanding-common-solder-defects/"
+      },
+      "sources": [
+        {
+          "title": "IPC-7711D/7721D Official TOC (PDF)",
+          "url": "https://www.electronics.org/TOC/IPC-7711D-7721D_TOC.pdf"
+        },
+        {
+          "title": "IPC-A-610 Class 3 Acceptance Criteria",
+          "url": "https://proactivepcb.com/articles/pcb-manufacturing-assembly/ipc-class-3-acceptance-criteria/"
+        },
+        {
+          "title": "IPC-A-610 Class 3 Medical/High-Rel Overhang",
+          "url": "https://www.pcbcart.com/article/content/ipc-a-610-class3-medical-electronics.html"
+        }
+      ],
+      "realPhotoPath": "images/real/tombstoning.jpg"
+    },
+    {
+      "id": "cold-fractured-joint",
+      "code": "IPC-610J §5.2.7 / §5.2.9",
+      "name": "Cold / Disturbed / Fractured Solder Joints",
+      "category": "Solder Joint",
+      "imagesByClass": {
+        "1": {
+          "desirable": "cold_joint_desirable",
+          "acceptable": "cold_c1_acceptable",
+          "defect": "cold_joint"
+        },
+        "2": {
+          "desirable": "cold_joint_desirable",
+          "acceptable": "cold_joint_acceptable",
+          "defect": "cold_joint"
+        },
+        "3": {
+          "desirable": "cold_joint_desirable",
+          "acceptable": "cold_joint_acceptable",
+          "defect": "cold_joint"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: Smooth, glossy concave fillet with low wetting angle and zero fractures.",
+          "acceptable": "Class 1 Acceptable: Slightly uneven/lumpy solder surface that still wets both pin and pad continuously with zero cracks.",
+          "defect": "Class 1 Defect: Cold/fractured joint with stress crack and incomplete wetting."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: Smooth, glossy concave fillet with low wetting angle (<45°) and zero fractures.",
+          "acceptable": "Class 2 Acceptable: Matte/satin lead-free (SAC305) texture with continuous <90° wetting and zero cracks.",
+          "defect": "Class 2 Defect: Cold, disturbed, or fractured solder joint around the lead."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: Uniform, smooth concave fillet with low wetting angle and zero surface anomalies.",
+          "acceptable": "Class 3 Acceptable: Satin SAC305 lead-free fillet showing full 360° continuous wetting (<90°) and zero stress lines.",
+          "defect": "Class 3 Defect: Any cold, disturbed, or fractured solder joint (zero tolerance across Class 3)."
+        }
+      },
+      "inspectionMethod": "Optical Microscope (10x–40x) / Metallurgical Cross-Section",
+      "summary": "Incomplete alloy melting, movement during solidification (disturbed), or mechanical/thermal stress fractures around the lead.",
+      "plainEnglish": "A cold joint forms when solder never gets hot enough to melt and flow smoothly onto the metal, leaving a lumpy, poorly bonded blob. A disturbed or fractured joint happens when the pin moves while the solder is cooling, or when thermal/vibration stress cracks the metal ring around the lead.",
+      "whyItMatters": "Cold and cracked joints may pass a quick room-temperature continuity check, only to break open later during aircraft vibration or extreme altitude temperature swings—causing intermittent, hard-to-diagnose flight failures.",
+      "howToSpot": "Look for dark hairline cracks circling the pin, frosty/wrinkled stress lines, or steep ball-shaped solder edges (contact angle >90°). New-tech tip: Do NOT reject a lead-free (SAC305) joint just for looking matte or slightly grainy—check whether the solder smoothly flows onto the pad with zero cracks.",
+      "severityByClass": {
+        "1": "Defect",
+        "2": "Defect",
+        "3": "Defect"
+      },
+      "criteria": {
+        "1": "Defect for cold, disturbed, or fractured solder connections. Wetting contact angle must be <90°. (Note: dull/grainy SAC305 lead-free finish alone is acceptable if properly wetted.)",
+        "2": "Defect for any cold, disturbed, or cracked joint. Concave smooth wetted fillet required with contact angle <90°.",
+        "3": "Defect across all cases; zero tolerance for stress lines, fractures, or unverified wetting. Mandatory re-inspection after rework."
+      },
+      "rootCauses": [
+        "Insufficient thermal energy (undersized iron tip, low reflow peak temp, or short time above liquidus)",
+        "Board vibration or component movement while solder transitions through liquidus/solidus",
+        "Depleted/expired flux or degraded component lead/pad solderability"
+      ],
+      "rework": "IPC-7711D Section 3.x & 5.x: Reflow/re-solder with qualified flux and verified thermal profile while fixturing assembly against vibration; 100% post-rework inspection.",
+      "as9100Clauses": [
+        "8.5.1.2",
+        "8.6",
+        "8.7",
+        "10.2"
+      ],
+      "diagramType": "cold",
+      "realPhotoGallery": {
+        "org": "NASA OSMA / Bob Willis",
+        "title": "NASA 195-Page Workmanship Pictorial Reference (SMA Portal)",
+        "note": "Real aerospace inspection photographs comparing acceptable concave fillets against cold, disturbed, and fractured joints.",
+        "url": "https://sma.nasa.gov/sma-disciplines/workmanship"
+      },
+      "sources": [
+        {
+          "title": "IPC-A-610 Class 2 vs Class 3 Solder Criteria",
+          "url": "https://ascinternational.com/blog/ipc-a-610-class-2-vs-class-3"
+        },
+        {
+          "title": "IPC-A-610 Standard Guide (Lead-Free Appearance)",
+          "url": "https://www.pcbgogo.com/Article/ipc-a-610-standard-for-pcb-assembly.html"
+        },
+        {
+          "title": "Cold Solder Joint Root Causes & Diagnosis",
+          "url": "https://jk-customelectronics.com/cold-solder-joints-causes-diagnosis-prevention/"
+        }
+      ],
+      "realPhotoPath": "images/real/cold-fractured-joint.jpg"
+    },
+    {
+      "id": "dewetting-nonwetting",
+      "code": "IPC-610J §5.2.3 / §5.2.4",
+      "name": "Insufficient Wetting / Dewetting / Non-Wetting",
+      "category": "Solder Joint",
+      "imagesByClass": {
+        "1": {
+          "desirable": "dewetting_desirable",
+          "acceptable": "dewetting_c1c2_acceptable",
+          "defect": "dewetting"
+        },
+        "2": {
+          "desirable": "dewetting_desirable",
+          "acceptable": "dewetting_c1c2_acceptable",
+          "defect": "dewetting"
+        },
+        "3": {
+          "desirable": "dewetting_desirable",
+          "acceptable": "dewetting_acceptable",
+          "defect": "dewetting_c1c2_acceptable"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: 100% uniform bright solder wetting across the entire copper pad.",
+          "acceptable": "Class 1 Acceptable: ≥95% pad coverage with ≤5% minor pulled-back dewetting at an outer corner.",
+          "defect": "Class 1 Defect: Severe non-wetting / dewetting exposing large areas of bare copper."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: 100% uniform bright solder wetting across the entire copper pad.",
+          "acceptable": "Class 2 Acceptable / Process Indicator: Minor cosmetic edge dewetting in a non-critical area with continuous joint wetting.",
+          "defect": "Class 2 Defect: Severe non-wetting / dewetting failing minimum fillet coverage."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: 100% uniform bright solder wetting with clean feathered edges.",
+          "acceptable": "Class 3 Acceptable: Continuous metallurgical wetting across the pad with zero exposed bare copper.",
+          "defect": "Class 3 Defect: Even 5% corner dewetting exposing bare copper breaks wetting continuity and is a Defect in Class 3."
+        }
+      },
+      "inspectionMethod": "Optical Microscope / J-STD-002 & J-STD-003 Solderability Test",
+      "summary": "Molten solder fails to bond to base metal (non-wetting) or retracts into high-contact-angle beads leaving thin exposed areas (dewetting).",
+      "plainEnglish": "Good soldering requires \"wetting\"—where melted solder spreads smoothly like water on clean glass and chemically bonds to the copper. Non-wetting is when solder refuses to stick at all (like water beading on a waxed car), leaving bare copper exposed. Dewetting is when solder initially spreads, then pulls back into lumpy beads.",
+      "whyItMatters": "Without a true metallurgical bond (intermetallic layer), the joint has weak mechanical strength and high electrical resistance, making it prone to lifting off the pad under shock or thermal cycling.",
+      "howToSpot": "Check the edges where solder meets the copper pad. Acceptable wetting tapers smoothly down to a thin feathered edge (<90° angle). Dewetting shows abrupt, bulbous mounds with dull exposed base metal or uneven patchy islands.",
+      "severityByClass": {
+        "1": "Defect",
+        "2": "Process Indicator / Defect",
+        "3": "Defect"
+      },
+      "criteria": {
+        "1": "Defect for non-wetting or dewetting that prevents minimum fillet criteria or exceeds 5% of pretinned area.",
+        "2": "Non-wetting is a Defect. Minor cosmetic partial dewetting in non-critical areas may be classified as a Process Indicator if minimum fillet requirements are met.",
+        "3": "Defect for any non-wetting or partial dewetting that breaks wetting continuity or obscures visual confirmation of metallurgical bonding."
+      },
+      "rootCauses": [
+        "Oxidized component leads or bare PCB pads (expired shelf life or improper storage)",
+        "ENIG \"black pad\" hyper-corrosion or degraded OSP/immersion tin finishes",
+        "Insufficient flux activity (J-STD-004) or expired solder paste (J-STD-005)"
+      ],
+      "rework": "IPC-7711D Section 3.x (Removal), Proc. 4.1.x / 4.3.1 / 4.4.1 (Land Cleaning & Tinning), and Section 5.x (Re-installation with fresh flux/solder).",
+      "as9100Clauses": [
+        "8.1.4",
+        "8.5.1.2",
+        "8.5.4",
+        "8.7"
+      ],
+      "diagramType": "wetting",
+      "realPhotoGallery": {
+        "org": "Bob Willis (SMART / SMTA)",
+        "title": "Guide to Printed Circuit Board Surface Finish Defects (PDF)",
+        "note": "Real macro photographs of solder dewetting, non-wetting, ENIG black pad, and pad contamination.",
+        "url": "https://www.bobwillis.co.uk/wp-content/uploads/2018/01/SurfaceFinishDefects2017.pdf"
+      },
+      "sources": [
+        {
+          "title": "IPC-A-610 Class 3 Visual Inspection Guide",
+          "url": "https://www.pcbcart.com/article/content/ipc-610-class-3-inspection.html"
+        },
+        {
+          "title": "IPC-A-610 Class 3 Acceptance Criteria",
+          "url": "https://proactivepcb.com/articles/pcb-manufacturing-assembly/ipc-class-3-acceptance-criteria/"
+        },
+        {
+          "title": "IPC-7711D/7721D Official TOC (PDF)",
+          "url": "https://www.electronics.org/TOC/IPC-7711D-7721D_TOC.pdf"
+        }
+      ],
+      "realPhotoPath": "images/real/dewetting-nonwetting.jpg"
+    },
+    {
+      "id": "bga-hip-voiding",
+      "code": "IPC-610J §8.3.12 / IPC-7095E",
+      "name": "BGA Head-in-Pillow (HiP) & Solder Voiding",
+      "category": "BGA / X-Ray",
+      "imagesByClass": {
+        "1": {
+          "desirable": "bga_voiding_desirable",
+          "acceptable": "bga_c1c2_acceptable",
+          "defect": "bga_voiding"
+        },
+        "2": {
+          "desirable": "bga_voiding_desirable",
+          "acceptable": "bga_c1c2_acceptable",
+          "defect": "bga_voiding"
+        },
+        "3": {
+          "desirable": "bga_voiding_desirable",
+          "acceptable": "bga_voiding_acceptable",
+          "defect": "bga_voiding"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: 2D X-ray shows uniform dark solder spheres with 0% internal voiding.",
+          "acceptable": "Class 1 Acceptable: ~20% internal ball voids (within ≤25% IPC-A-610J / IPC-7095E limit) and full coalescence.",
+          "defect": "Class 1 Defect: Excessive voiding (>25% ball area) and misaligned Head-in-Pillow (HiP) ball."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: 2D X-ray shows uniform dark solder spheres with 0% internal voiding.",
+          "acceptable": "Class 2 Acceptable: ~20% internal voids (≤25% IPC baseline) with round, fully coalesced solder balls.",
+          "defect": "Class 2 Defect: >25% voiding or Head-in-Pillow (HiP) non-coalescence."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: 2D X-ray shows 0% internal voiding and uniform ball geometry.",
+          "acceptable": "Class 3 Acceptable: Minor pinpoint voids (<10% projected area, meeting strict aerospace customer specs <15% / <10%).",
+          "defect": "Class 3 Defect: Excessive voids (>25% IPC / >15% aerospace spec) and Head-in-Pillow (HiP) defect."
+        }
+      },
+      "inspectionMethod": "2D & Oblique-Angle 3D Automated X-Ray Inspection (AXI)",
+      "summary": "Hidden area-array defects where BGA balls fail to coalesce with paste (HiP) or trap gas voids exceeding projected area limits.",
+      "plainEnglish": "A Ball Grid Array (BGA) chip hides all its solder balls underneath the package, so you inspect them with X-ray. A \"void\" is a trapped gas bubble inside a solder ball (looks like a bright white circle inside a dark ball on X-ray). \"Head-in-Pillow\" (HiP) is when the chip ball melts and rests on top of the melted paste without fusing together—like a head resting on a pillow.",
+      "whyItMatters": "Large voids (>25% of ball area) weaken the joint and trap heat. Head-in-Pillow is especially dangerous because the two halves touch at room temperature and pass factory test, then separate completely in flight.",
+      "howToSpot": "In 2D top-down X-ray, measure whether white gas bubbles exceed 25% of any single dark ball area (or tighter customer limits like <15% for aerospace). To catch Head-in-Pillow, tilt the X-ray to an oblique angle and look for a peanut/snowman \"waist\" or dark horizontal seam between the ball and pad.",
+      "severityByClass": {
+        "1": "Defect (>25% / HiP)",
+        "2": "Defect (>25% / HiP)",
+        "3": "Defect (>25% / HiP)"
+      },
+      "criteria": {
+        "1": "Head-in-Pillow (HiP) is a Defect. Voiding acceptable ≤25% of 2D X-ray projected ball area (IPC-A-610J / IPC-7095E baseline).",
+        "2": "HiP is a Defect. Voiding ≤25% per individual ball; typically monitored via statistical X-ray sampling.",
+        "3": "HiP is a Defect. IPC baseline remains ≤25% per ball, but Class 3 mandates 100% X-ray + oblique-angle HiP screening and aerospace contracts often impose <15% or <10% voiding."
+      },
+      "rootCauses": [
+        "Dynamic BGA package or PCB warpage during reflow lifting solder spheres out of paste (HiP)",
+        "Moisture Sensitivity Level (MSL) violation per J-STD-033D causing ball oxidation or outgassing",
+        "Unfilled/improperly capped via-in-pad (use IPC-4761 Type VII) or trapped flux volatiles"
+      ],
+      "rework": "IPC-7711D Proc. 3.9.1–3.9.2 (Hot Gas/IR/Vacuum BGA Removal), Proc. 5.7.3–5.7.6 (BGA Reballing), and Proc. 5.7.1–5.7.2.1 (BGA Installation).",
+      "as9100Clauses": [
+        "8.5.1.2",
+        "8.5.4",
+        "8.6",
+        "8.7"
+      ],
+      "diagramType": "bga",
+      "realPhotoGallery": {
+        "org": "Indium Corp / Bob Willis",
+        "title": "Testing & Prevention of Head-in-Pillow (Indium Tech Paper PDF)",
+        "note": "Real 2D/3D X-ray, graping, and metallurgical cross-section photographs of BGA HiP and voiding.",
+        "url": "https://www.circuitnet.com/news/uploads/1/Testing_and_prevention_of_head-in-pillow_98672_R0.pdf"
+      },
+      "sources": [
+        {
+          "title": "IPC-7095 Rev E Official Store Page",
+          "url": "https://shop.electronics.org/ipc-7095/ipc-7095-standard-only/Revision-e/english"
+        },
+        {
+          "title": "BGA Void Rate Acceptance & IPC-7095 Morphology",
+          "url": "https://www.pcbcart.com/article/content/bga-void-rate-acceptance.html"
+        },
+        {
+          "title": "Head-in-Pillow Defect Analysis",
+          "url": "https://www.superengineer.net/blog/soldering-head-in-pillow"
+        }
+      ],
+      "realPhotoPath": "images/real/bga-hip-voiding.jpg"
+    },
+    {
+      "id": "lifted-pad-delamination",
+      "code": "IPC-610J §10.2 / IPC-A-600M",
+      "name": "Lifted Pads / PCB Delamination & Measling",
+      "category": "PCB / Laminate",
+      "imagesByClass": {
+        "1": {
+          "desirable": "lifted_pad_desirable",
+          "acceptable": "lifted_c1_acceptable",
+          "defect": "lifted_pad"
+        },
+        "2": {
+          "desirable": "lifted_pad_desirable",
+          "acceptable": "lifted_pad_acceptable",
+          "defect": "lifted_pad"
+        },
+        "3": {
+          "desirable": "lifted_pad_desirable",
+          "acceptable": "lifted_pad_acceptable",
+          "defect": "lifted_pad"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: Flat, firmly bonded copper trace and land on pristine FR-4 laminate.",
+          "acceptable": "Class 1 Acceptable: Moderate localized measling spots in fiberglass weave not bridging conductors or blistering.",
+          "defect": "Class 1 Defect: Lifted/peeled copper pad and fiberglass delamination."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: Flat, firmly bonded copper trace and land on pristine FR-4 laminate.",
+          "acceptable": "Class 2 Acceptable / Process Indicator: Two faint cosmetic measling dots well away from the copper land.",
+          "defect": "Class 2 Defect: Lifted copper pad, blistering, or delamination >25% of conductor spacing."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: Zero measling, blistering, or lifting; crisp solder mask and bonded copper.",
+          "acceptable": "Class 3 Acceptable: Minimal faint isolated measling outside critical/high-voltage zones with intact copper bond.",
+          "defect": "Class 3 Defect: Lifted/peeled copper pad exposing fiberglass weave and laminate delamination (any lifted pad or >25% spacing delamination fails Class 3)."
+        }
+      },
+      "inspectionMethod": "Optical Microscope / Oblique Backlighting / Cross-Section",
+      "summary": "Separation of copper lands from laminate substrate or internal fiberglass weave separation (measling/blistering/delamination).",
+      "plainEnglish": "A printed circuit board is made of woven fiberglass layers bonded with epoxy resin and topped with thin copper pads. A \"lifted pad\" is when a copper pad peels up off the board (usually from too much heat or prying during rework). \"Measling\" looks like tiny white crosses inside the green board, while \"blistering/delamination\" is actual separation/bubbling between internal layers.",
+      "whyItMatters": "A lifted pad can snap the thin copper trace connected to it, breaking the circuit permanently. Internal delamination traps moisture and weakens the structural and high-voltage insulation between inner copper layers.",
+      "howToSpot": "Inspect reworked pads from a low side angle to verify the copper sits completely flat against the laminate. Look for pale white spots under the green solder mask—small isolated white dots (measling) may be acceptable in non-critical areas, but raised bubbles (blisters) or separation >25% of the gap between conductors is a defect.",
+      "severityByClass": {
+        "1": "Defect (Blister/Lift)",
+        "2": "Defect (Blister/Lift)",
+        "3": "Defect"
+      },
+      "criteria": {
+        "1": "Minor measling acceptable. Blister/delamination >25% distance between conductors/PTH or >1% board area/side is a Defect. Lifted pad violating clearance/integrity is a Defect.",
+        "2": "Minor measling is a Process Indicator if not bridging conductors. Blistering/delamination >25% spacing or propagating under thermal stress is a Defect. Lifted pad is a Defect.",
+        "3": "Measling in high-voltage/critical zones or exceeding limits is a Defect. Any lifted copper land or delamination >25% spacing is a Defect requiring MRB disposition."
+      },
+      "rootCauses": [
+        "Absorbed moisture in FR-4/polyimide laminate flashing to steam during reflow (missed bake per J-STD-033D / IPC-1602A)",
+        "Excessive soldering iron temperature, dwell time, or mechanical pry force during rework",
+        "Excessive peak reflow temperature or repeated thermal rework cycles"
+      ],
+      "rework": "IPC-7721D Repair (requires Design/Customer MRB approval under AS9100 8.7): Proc. 1.14.4.1 (Bake/Preheat), Proc. 3.1 (Delamination Injection), Proc. 4.4.1–4.4.2 (Lifted Land), Proc. 4.5.x / 4.7.1–4.7.5 (Pad Repair).",
+      "as9100Clauses": [
+        "8.5.4",
+        "8.7",
+        "10.2"
+      ],
+      "diagramType": "lifted",
+      "realPhotoGallery": {
+        "org": "Season-PCB / Bob Willis",
+        "title": "PCB Defects: Delamination, Measling & Lifted Pads Visual Guide",
+        "note": "Real bare-board and assembled PCB photographs showing measling, blistering, delamination, and lifted copper lands.",
+        "url": "https://www.season-pcb.com/pcb-basics/pcb-defects-causes-and-fixes/"
+      },
+      "sources": [
+        {
+          "title": "IPC-A-600 Bare-Board Acceptance Criteria",
+          "url": "https://sllpcb.com/ipc-a-600-acceptance-criteria/"
+        },
+        {
+          "title": "IPC-A-610 Class 3 Laminate & Land Requirements",
+          "url": "https://camptechii.com/ipc-a-610-class-3-requirements/"
+        },
+        {
+          "title": "IPC-7711D/7721D Official TOC (PDF)",
+          "url": "https://www.electronics.org/TOC/IPC-7711D-7721D_TOC.pdf"
+        }
+      ],
+      "realPhotoPath": "images/real/lifted-pad-delamination.jpg"
+    },
+    {
+      "id": "mlcc-cracking",
+      "code": "IPC-610J §9.2 / Table 9-1",
+      "name": "Ceramic Chip Component Cracking (MLCC Flex Cracks)",
+      "category": "Component / FOD",
+      "imagesByClass": {
+        "1": {
+          "desirable": "mlcc_crack_desirable",
+          "acceptable": "mlcc_c1_acceptable",
+          "defect": "mlcc_crack"
+        },
+        "2": {
+          "desirable": "mlcc_crack_desirable",
+          "acceptable": "mlcc_crack_acceptable",
+          "defect": "mlcc_crack"
+        },
+        "3": {
+          "desirable": "mlcc_crack_desirable",
+          "acceptable": "mlcc_crack_acceptable",
+          "defect": "mlcc_crack"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: Flawless intact ceramic body with symmetrical concave fillets on both terminations.",
+          "acceptable": "Class 1 Acceptable: Shallow non-termination ceramic body chip-out within IPC-A-610 Table 9-1 (no exposed metal).",
+          "defect": "Class 1 Defect: Mechanical flex crack through the ceramic body."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: Flawless intact ceramic body with symmetrical concave fillets.",
+          "acceptable": "Class 2 Acceptable: Tiny superficial edge nick at center ceramic body away from terminations (no exposed electrodes).",
+          "defect": "Class 2 Defect: Any flex crack, termination chip-out, or exposed internal electrode."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: Flawless intact ceramic body with symmetrical concave fillets.",
+          "acceptable": "Class 3 Acceptable: Microscopic cosmetic surface nick in center ceramic well clear of terminations and Table 9-1 limits.",
+          "defect": "Class 3 Defect: Zero tolerance for any crack, termination nick, or exposed electrode."
+        }
+      },
+      "inspectionMethod": "Optical Microscope / Acoustic Microscopy / IR Leakage Testing",
+      "summary": "Mechanical flex or thermal-shock fractures across multilayer ceramic capacitors that risk latent low-impedance shorts and thermal runaway.",
+      "plainEnglish": "Multilayer Ceramic Capacitors (MLCCs) are tiny tan ceramic blocks containing stacked microscopic metal plates. Because ceramic is brittle like glass, bending the circuit board slightly—or touching the chip with a hot iron without preheating—can snap a crack right through the body.",
+      "whyItMatters": "A flex crack inside an MLCC can cause the internal alternating metal plates to touch each other, turning a capacitor into a dead short. On a power rail, a shorted MLCC can overheat violently and char the board.",
+      "howToSpot": "Check the ceramic body right next to both silver end-caps under 20x–40x magnification, especially on boards near snap-off edges, mounting screws, or press-fit connectors. Any visible crack or chip-out touching the silver termination is an automatic reject across all IPC classes.",
+      "severityByClass": {
+        "1": "Defect",
+        "2": "Defect",
+        "3": "Defect"
+      },
+      "criteria": {
+        "1": "Defect for any crack, stress fracture, nick/chip-out in termination area, or exposed internal electrode. Non-termination ceramic body nicks within IPC-A-610 Table 9-1 limits acceptable.",
+        "2": "Defect for any crack, termination chip-out, or exposed electrode across all capacitor sizes.",
+        "3": "Zero tolerance: Defect for any crack, termination nick, or exposed internal electrode. High risk of mission-critical power rail shorting."
+      },
+      "rootCauses": [
+        "PCB mechanical bending/strain during depaneling (V-score/routing), ICT bed-of-nails probing, or enclosure mounting",
+        "Thermal shock from un-preheated hand soldering or rework iron contact with ceramic body",
+        "Excessive solder fillet volume stiffening the termination joint under board flex"
+      ],
+      "rework": "Cracked MLCCs cannot be repaired. Remove and replace per IPC-7711D Proc. 1.14.4.1 (Preheat ~150°C to prevent thermal shock), Proc. 3.3.2–3.3.3 (Chip Removal), and Proc. 5.3.1 (Hot Air Install).",
+      "as9100Clauses": [
+        "8.1.3",
+        "8.5.1",
+        "8.7",
+        "10.2"
+      ],
+      "diagramType": "mlcc",
+      "realPhotoGallery": {
+        "org": "NASA NEPP (Teverovsky)",
+        "title": "Cracking Problems in Low-Voltage Chip Ceramic Capacitors (PDF)",
+        "note": "Real NASA failure-analysis optical and cross-section photographs of MLCC flex and thermal-shock cracks.",
+        "url": "https://nepp.nasa.gov/files/29931/NEPP-BOK-2018-Teverovsky-Paper-NEPPWeb-BOK-Cracking-MLCC-TN65668.pdf"
+      },
+      "sources": [
+        {
+          "title": "NASA NEPP Paper: Cracking in Low-Voltage MLCCs (PDF)",
+          "url": "https://nepp.nasa.gov/files/29931/NEPP-BOK-2018-Teverovsky-Paper-NEPPWeb-BOK-Cracking-MLCC-TN65668.pdf"
+        },
+        {
+          "title": "EPTAC: IPC-A-610 Nicks, Cracks & Chip-Outs FAQ",
+          "url": "https://www.eptac.com/faqs/ask-helena-leo/ask/ipc-a-610-acceptable-requirements-for-nicks-and-chip-outs"
+        },
+        {
+          "title": "MLCC Flex Cracking Layout & Assembly Checks",
+          "url": "https://www.loridacapacitor.com/news/mlcc-flex-cracking-pcb-layout-assembly-checks.html"
+        }
+      ],
+      "realPhotoPath": "images/real/mlcc-cracking.jpg"
+    },
+    {
+      "id": "tin-whiskers-dendrites",
+      "code": "IPC-610J §10.6 / NASA-STD-8739.6B",
+      "name": "Tin Whiskers & Electrochemical Migration (Dendrites)",
+      "category": "Component / FOD",
+      "imagesByClass": {
+        "1": {
+          "desirable": "dendrites_desirable",
+          "acceptable": "dendrites_c1_acceptable",
+          "defect": "dendrites"
+        },
+        "2": {
+          "desirable": "dendrites_desirable",
+          "acceptable": "dendrites_acceptable",
+          "defect": "dendrites"
+        },
+        "3": {
+          "desirable": "dendrites_desirable",
+          "acceptable": "dendrites_acceptable",
+          "defect": "dendrites"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: Spotless pads separated by clean solder mask with zero residue or filaments.",
+          "acceptable": "Class 1 Acceptable: Dried translucent rosin flux residue around pads with zero corrosion or dendritic growth.",
+          "defect": "Class 1 Defect: Crystalline dendritic corrosion and tin whiskers bridging pads."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: Spotless pads separated by clean solder mask with zero residue or filaments.",
+          "acceptable": "Class 2 Acceptable: Faint transparent qualified no-clean flux sheen along pad edges; zero dendrites or whiskers.",
+          "defect": "Class 2 Defect: Dendritic growth / electrochemical migration bridging conductors."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: Spotless pads with verified SIR cleanliness and zero flux or corrosion.",
+          "acceptable": "Class 3 Acceptable: Faint qualified no-clean sheen verified by J-STD-001J Section 8 objective evidence; zero dendrites.",
+          "defect": "Class 3 Defect: Crystalline dendritic corrosion and tin whiskers bridging adjacent pads (zero tolerance across Class 3; requires J-STD-001J Section 8 cleanliness evidence)."
+        }
+      },
+      "inspectionMethod": "High-Mag Optical / SEM / Surface Insulation Resistance (SIR)",
+      "summary": "Spontaneous metallic tin filaments (0.3–10 µm dia.) or bias-driven dendritic corrosion bridging between conductors.",
+      "plainEnglish": "Tin whiskers are microscopic, hair-like metal needles that spontaneously sprout out of pure tin plating over time—no moisture or electricity needed. Dendrites (electrochemical migration) look like tiny metallic fern leaves or frost crystals growing across the board when leftover ionic flux, moisture, and DC voltage combine.",
+      "whyItMatters": "Both tin whiskers and dendrites silently grow across the gap between adjacent pads or pins until they bridge the circuit, causing sudden shorts, arcing, or total satellite/avionics loss months or years after delivery.",
+      "howToSpot": "Use angled dark-field or oblique illumination at high magnification (40x+); tin whiskers glint brightly like tiny silver hairs only at certain light angles. Look for feathery, tree-like crystalline growth or crusty white/green ionic residue bridging between closely spaced pads.",
+      "severityByClass": {
+        "1": "Defect",
+        "2": "Defect",
+        "3": "Defect"
+      },
+      "criteria": {
+        "1": "Dendritic growth / ECM is a Defect across all classes. Cleanliness governed by J-STD-001J qualified process objective evidence (e.g., IPC-9202A).",
+        "2": "Dendritic growth / ECM is a Defect. Tin whisker screening guided by JEDEC JESD201 / JESD22-A121.",
+        "3": "Defect across all classes. For NASA flight hardware, NASA-STD-8739.6B §6.3.2 mandates SAE GEIA-STD-0005-1A & 0005-2A at Control Level 2C for lead-free finishes."
+      },
+      "rootCauses": [
+        "Pure bright-tin electroplating under internal compressive stress (tin whiskers require no moisture or electric field)",
+        "Trapped ionic flux residues, handling salts, or condensation under DC voltage bias (ECM dendrites)",
+        "Unqualified no-clean flux trapped under low-standoff QFN/BGA packages"
+      ],
+      "rework": "ECM: Remove damaged components, clean per IPC-7711D Proc. 1.14.1, verify SIR cleanliness, and coat per IPC-CC-830C / NASA-STD-8739.1B. Whiskers: Mitigate via >3% Pb alloy, Ni-underplate matte tin, hot-solder dip, or GEIA-STD-0005-2 controls.",
+      "as9100Clauses": [
+        "8.1.3",
+        "8.1.4",
+        "8.5.1.2",
+        "8.5.4"
+      ],
+      "diagramType": "dendrite",
+      "realPhotoGallery": {
+        "org": "NASA Goddard (NEPP)",
+        "title": "NASA Tin Whisker Photo Gallery (Real Optical & SEM Images)",
+        "note": "Verified public-domain NASA optical and SEM photographs of tin whiskers and electrochemical dendritic growth.",
+        "url": "https://nepp.nasa.gov/whisker/photos/index.html"
+      },
+      "sources": [
+        {
+          "title": "NASA Goddard Tin Whisker Homepage",
+          "url": "https://nepp.nasa.gov/whisker/"
+        },
+        {
+          "title": "NASA Tin Whisker Photo Gallery",
+          "url": "https://nepp.nasa.gov/whisker/photos/index.html"
+        },
+        {
+          "title": "NASA-STD-8739.6B Implementation Requirements (PDF)",
+          "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/nasa-std-87396b.pdf"
+        },
+        {
+          "title": "NIST Tin Whisker Test Method Development",
+          "url": "https://www.nist.gov/publications/tin-whisker-test-method-development"
+        }
+      ],
+      "realPhotoPath": "images/real/tin-whiskers-dendrites.jpg"
+    },
+    {
+      "id": "solder-balls-fod",
+      "code": "IPC-610J §10.6.2 / §10.6.3",
+      "name": "Solder Balls / Splatter / Foreign Object Debris (FOD)",
+      "category": "Component / FOD",
+      "imagesByClass": {
+        "1": {
+          "desirable": "solder_balls_desirable",
+          "acceptable": "solder_balls_c2_acceptable",
+          "defect": "solder_balls"
+        },
+        "2": {
+          "desirable": "solder_balls_desirable",
+          "acceptable": "solder_balls_c2_acceptable",
+          "defect": "solder_balls"
+        },
+        "3": {
+          "desirable": "solder_balls_desirable",
+          "acceptable": "solder_balls_acceptable",
+          "defect": "solder_balls_c3_near_defect"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: Spotless solder mask surface with zero solder balls or FOD.",
+          "acceptable": "Class 1 Acceptable: Captured/adhering solder micro-balls not violating minimum electrical clearance.",
+          "defect": "Class 1 Defect: Loose/unsecured solder balls or conductive FOD."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: Spotless solder mask surface with zero solder balls or FOD.",
+          "acceptable": "Class 2 Acceptable: 4 captured solder balls (≤5 per 600 mm², ≤0.13 mm dia.) adhered away from conductors.",
+          "defect": "Class 2 Defect: >5 captured balls per 600 mm² or loose solder balls/splatter."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: Spotless solder mask surface with zero solder balls or FOD.",
+          "acceptable": "Class 3 Acceptable: 1 captured micro-ball (≤3 per 600 mm², ≤0.13 mm) located >0.13 mm away from any pad/trace.",
+          "defect": "Class 3 Defect: Captured solder ball within 0.13 mm (5 mil) of a copper pad/conductor (prohibited in Class 3)."
+        }
+      },
+      "inspectionMethod": "Optical Microscope / AOI / FOD Audit",
+      "summary": "Loose or solder-mask-adhered metallic solder spheres and conductive debris capable of causing vibration-induced flight shorts.",
+      "plainEnglish": "Solder balls are tiny stray beads of metal solder scattered on the green board surface outside the actual solder joints (often from spattering solder paste). Foreign Object Debris (FOD) includes any stray conductive scraps—like clipped component legs, wire strands, or metal shavings.",
+      "whyItMatters": "A loose solder ball or wire clipping may sit harmlessly on the inspection bench, then shake loose under aircraft vibration or G-forces and land directly across two high-voltage pins.",
+      "howToSpot": "Gently check whether a solder ball is firmly stuck/encapsulated in the solder mask or loose (loose = instant Defect in all classes). For stuck balls, measure diameter (must be ≤0.13 mm / 5 mil), count per 600 mm² (≤5 Class 2, ≤3 Class 3), and verify none sit within 0.13 mm of any pad or trace in Class 3.",
+      "severityByClass": {
+        "1": "Defect (Loose)",
+        "2": "Conditional / Defect",
+        "3": "Strict Limit / Defect"
+      },
+      "criteria": {
+        "1": "Any loose / non-adhering solder ball or conductive FOD is a Defect. Adhering balls violating minimum electrical clearance are a Defect.",
+        "2": "Loose = Defect. Captured/encapsulated solder balls acceptable if ≤5 per 600 mm², ≤0.13 mm (5 mil) dia., and not violating minimum electrical clearance.",
+        "3": "Loose = Defect. Captured/encapsulated tightened to ≤3 per 600 mm², ≤0.13 mm dia., and NONE within 0.13 mm of any conductor or land."
+      },
+      "rootCauses": [
+        "Oxidized or moisture-contaminated solder paste outgassing during overly rapid preheat ramp",
+        "Poor stencil gasketing or infrequent stencil underside wiping",
+        "Inadequate workstation 5S and FOD controls (clipped leads, wire strands)"
+      ],
+      "rework": "Mechanical removal of loose/exposed solder balls and FOD followed by IPC-7711D Proc. 1.14.1 (Cleaning). Enforce FOD program per AS9100D 8.5.1o, IAQG 9146, and IPC-WP-116.",
+      "as9100Clauses": [
+        "8.5.1",
+        "8.5.4",
+        "8.7",
+        "10.2"
+      ],
+      "diagramType": "fod",
+      "realPhotoGallery": {
+        "org": "Bob Willis / NASA OSMA",
+        "title": "Guide to Reflow Solder Spots & Solder Balls on PCBs",
+        "note": "Real production defect photographs of reflow solder balls, solder beading, and surface splatter.",
+        "url": "https://www.bobwillis.co.uk/guide-to-reflow-solder-spots-on-your-boards/"
+      },
+      "sources": [
+        {
+          "title": "IPC-A-610 Class 2 vs Class 3 Solder Ball Limits",
+          "url": "https://www.dyc-electronic.com/ipc-a-610-class-3/"
+        },
+        {
+          "title": "IAQG 9146 FOD Prevention Overview",
+          "url": "https://scmh.iaqg.org/standard/9146-fod-prevention/"
+        },
+        {
+          "title": "IPC-A-610 Compliance & FOD White Paper",
+          "url": "https://cybord.ai/resources/white-papers/ensuring-ipc-a-610-standard-compliance-by-using-the-cybord-platform/"
+        }
+      ],
+      "realPhotoPath": "images/real/solder-balls-fod.jpg"
+    },
+    {
+      "id": "pth-barrel-fill",
+      "code": "IPC-610J §7.3.5 / J-STD-001J",
+      "name": "Insufficient Through-Hole (PTH) Barrel Fill & Wetting",
+      "category": "Solder Joint",
+      "imagesByClass": {
+        "1": {
+          "desirable": "pth_fill_desirable",
+          "acceptable": "pth_c1_acceptable_50",
+          "defect": "pth_fill"
+        },
+        "2": {
+          "desirable": "pth_fill_desirable",
+          "acceptable": "pth_c2_acceptable_200",
+          "defect": "pth_c1_acceptable_50"
+        },
+        "3": {
+          "desirable": "pth_fill_desirable",
+          "acceptable": "pth_fill_acceptable",
+          "defect": "pth_c2_acceptable_200"
+        }
+      },
+      "imageNotesByClass": {
+        "1": {
+          "desirable": "Class 1 Desirable: 100% vertical barrel fill with complete 360° bright concave fillet.",
+          "acceptable": "Class 1 Acceptable: ~50% vertical barrel fill with visible functional solder wetting on lead and barrel.",
+          "defect": "Class 1 Defect: Unfilled barrel with missing wetting and open gap around pin."
+        },
+        "2": {
+          "desirable": "Class 2 Desirable: 100% vertical barrel fill with complete 360° bright concave fillet.",
+          "acceptable": "Class 2 Acceptable: ≥75% vertical fill with ~200° destination-side wetting (meets ≥180° Class 2 minimum).",
+          "defect": "Class 2 Defect: ~50% barrel fill fails the ≥75% Class 2 minimum (unless qualified thermal-plane exception applies)."
+        },
+        "3": {
+          "desirable": "Class 3 Desirable: 100% vertical barrel fill with complete 360° bright concave fillet.",
+          "acceptable": "Class 3 Acceptable: ≥75% vertical fill (~80%) with continuous ≥270° destination / ≥330° source wetting.",
+          "defect": "Class 3 Defect: ~200° destination wetting fails the strict ≥270° Class 3 circumferential wetting requirement."
+        }
+      },
+      "inspectionMethod": "Optical Inspection (Source & Destination Sides) / X-Ray",
+      "summary": "Incomplete vertical solder rise inside plated through-holes or insufficient circumferential wetting around lead and barrel.",
+      "plainEnglish": "For through-hole components, a metal pin passes through a copper-lined tunnel (barrel) in the board. When soldered from the bottom (\"source side\"), melted solder should wick upward through the barrel to the top (\"destination side\"). Insufficient barrel fill means the solder stopped too low inside the hole or did not wrap far enough around the pin.",
+      "whyItMatters": "Through-hole connectors and power pins carry heavy mechanical loads and high current. Under-filled barrels have much less contact area, leading to cracked joints when cables are plugged/unplugged or during thermal cycling.",
+      "howToSpot": "Always inspect BOTH sides of the board! On the top (destination) side, look down into the barrel to verify solder fills at least 75% of the board thickness (Class 2 & 3) and wraps cleanly around the pin (≥270° destination / ≥330° source for Class 3; ≥180° destination / ≥270° source for Class 2).",
+      "severityByClass": {
+        "1": "Conditional",
+        "2": "Defect (<75%)",
+        "3": "Defect (<75% / <330°)"
+      },
+      "criteria": {
+        "1": "Vertical fill % not specified (visible wetting required); solder source-side circumferential wetting ≥270°; destination side not specified beyond wetting.",
+        "2": "Vertical fill ≥75% baseline (50% exception ONLY if tied to thermal heat-sink plane with lead discernible & 360° source wetting). Source wetting ≥270°; destination wetting ≥180°.",
+        "3": "Vertical fill ≥75% minimum (strict barrel integrity; no 50% relaxation without customer approval). Source wetting ≥330°; destination wetting ≥270°."
+      },
+      "rootCauses": [
+        "Insufficient wave/selective solder dwell time or low preheat on heavy multilayer ground planes",
+        "Excessive hole-to-lead clearance ratio impeding capillary solder wicking",
+        "Insufficient flux penetration into barrel or oxidized PTH barrel plating"
+      ],
+      "rework": "IPC-7711D touch-up/reflow with controlled board preheat and compatible flux, or full component removal & replacement per Section 3.x & 5.x with post-rework verification.",
+      "as9100Clauses": [
+        "8.5.1.2",
+        "8.6",
+        "8.7",
+        "10.2"
+      ],
+      "diagramType": "pth",
+      "realPhotoGallery": {
+        "org": "Bob Willis (SMART / SMTA)",
+        "title": "Lead-Free & Tin/Lead Wave Soldering Defect Guide",
+        "note": "Real through-hole soldering photographs showing barrel fill percentages, skip soldering, and wetting angles.",
+        "url": "https://www.bobwillis.co.uk/lead-free-tinlead-wave-soldering-defect-guide-to-download/"
+      },
+      "sources": [
+        {
+          "title": "IPC J-STD-001J Class 1–3 PTH Fill & Wetting Tables",
+          "url": "https://pcbark.com/blog/j-std-001/"
+        },
+        {
+          "title": "EPTAC Plated Through-Hole Fill Exceptions (PDF)",
+          "url": "https://www.eptac.com/hubfs/EPTAC_February2022/pdf/webinar_eptac_12_16_09.pdf"
+        },
+        {
+          "title": "IPC-7711D/7721D Official TOC (PDF)",
+          "url": "https://www.electronics.org/TOC/IPC-7711D-7721D_TOC.pdf"
+        }
+      ],
+      "realPhotoPath": "images/real/pth-barrel-fill.jpg"
+    }
+  ]
+}

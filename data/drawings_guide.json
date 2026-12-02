@@ -1,0 +1,108 @@
+{
+  "version": "2026-12-01",
+  "drawingZones": {
+    "notes": {
+      "badge": "ZONE B4 // NOTES",
+      "title": "General Notes & Flag Notes (Delta Callouts)",
+      "whatItIs": "The legal contract rules of the drawing. General Notes apply to the entire assembly (e.g., IPC-A-610J Class 3, J-STD-001JS, conformal coating, MIL-STD-130N marking). Flag Notes (numbers inside a triangle △1, △2) apply ONLY to the specific component or area where that triangle is pointed on the drawing.",
+      "howToRead": "Always read EVERY note before picking up a microscope or caliper. Drawing notes override default IPC rules—for example, if a note specifies \"<15% BGA voiding\" or \"No-Coat Keep-Out on J1\", the drawing wins over generic IPC baselines.",
+      "pitfall": "New techs often skip straight to the board picture and miss a Flag Note requiring epoxy staking, torque paint, or a conformal coat keep-out zone.",
+      "std": "ASME Y14.100 & IPC J-STD-001J Clause 1.7 (Order of Precedence)",
+      "url": "https://standards.nasa.gov/sites/default/files/standards/KSC/H/1/GP-435-Vol-I-Chg-H-1.pdf"
+    },
+    "revblock": {
+      "badge": "ZONE B1 // REVISIONS",
+      "title": "Revision History Block & Zone Locator",
+      "whatItIs": "The chronological audit trail in the upper-right corner tracking every authorized engineering change (Rev A → B → C), including the drawing Zone (like B3) where the change occurred and the ECO/ECN date.",
+      "howToRead": "Match the latest Revision letter in the Revision Block to the Title Block AND to your shop-floor work order / traveler. Use the Zone column (letters on the side, numbers across top/bottom) like Battleship coordinates to jump straight to what changed.",
+      "pitfall": "Inspecting hardware to an outdated print revision (e.g., Rev B instead of Rev C) is a major AS9100D Clause 8.5.2 configuration management audit finding.",
+      "std": "ASME Y14.100 & AS9100D Clause 8.5.2",
+      "url": "https://blog.ansi.org/ansi/what-are-the-asme-y14-5-and-asme-y14-100-standards/"
+    },
+    "assembly": {
+      "badge": "ZONE B2–B3 // ASSEMBLY VIEW",
+      "title": "Assembly View, Pin 1, Polarity & Datums",
+      "whatItIs": "The top (primary) and bottom (secondary) pictorial views showing where every component sits, its Reference Designator (U1, R14, C12, D4), orientation marks (Pin 1 dot/chamfer, diode cathode band, capacitor \"+\" stripe), and Datum letters (A, B, C).",
+      "howToRead": "Cross-check every polarized part against BOTH the drawing and the silkscreen: Pin 1 chamfer/dot on ICs, \"+\" positive bar on tantalum/electrolytic capacitors, and cathode stripe on diodes. Remember: if silkscreen and the Assembly Drawing disagree, the Assembly Drawing wins.",
+      "pitfall": "Assuming the white bar on a component always means negative—on diodes it marks the cathode (-), but on tantalum SMD capacitors the stripe marks the positive (+) anode!",
+      "std": "IPC-2615 / IPC-2614 & IPC-A-610J Component Orientation",
+      "url": "https://www.electronics.org/TOC/IPC-2615.pdf"
+    },
+    "gdt": {
+      "badge": "ZONE B1 // GD&T",
+      "title": "GD&T Feature Control Frame (ASME Y14.5)",
+      "whatItIs": "A standardized symbolic box telling you the exact geometric tolerance allowed on a feature (like mounting holes, board flatness, or connector position) relative to physical reference surfaces called Datums (A, B, C).",
+      "howToRead": "Read left to right: [ ⌖ | ⌀0.25 Ⓜ | A | B | C ] means: \"True Position (⌖) must fall within a 0.25 mm diameter cylindrical tolerance zone at Maximum Material Condition (Ⓜ), measured from Primary Datum A (usually board surface), Secondary Datum B, and Tertiary Datum C.\"",
+      "pitfall": "Confusing a Basic Dimension inside a rectangle [102.00] with a standard tolerance—Basic Dimensions have NO default title-block tolerance; their tolerance comes exclusively from the Feature Control Frame.",
+      "std": "ASME Y14.5-2018 (R2024) & IPC-2615",
+      "url": "https://blog.ansi.org/ansi/what-are-the-asme-y14-5-and-asme-y14-100-standards/"
+    },
+    "balloons": {
+      "badge": "ZONE A3–A4 // FAIR",
+      "title": "AS9102C Ballooned Drawing & Form 3 Accountability",
+      "whatItIs": "For aerospace First Article Inspection (FAI), quality engineers place numbered circles (\"balloons\") next to EVERY requirement on the drawing—including dimensions, GD&T frames, AND every general/flag note.",
+      "howToRead": "Each balloon number (①, ②, ③...) maps 1-to-1 to a numbered row on AS9102C Form 3 (Characteristic Accountability). You record the exact drawing requirement, the calibrated tool used, and the actual measured value (not just \"Pass\" for numerical dimensions).",
+      "pitfall": "Forgetting to balloon drawing notes or recording \"OK / Pass\" instead of an actual measured number (e.g. 3.21 mm) on Form 3—one of the #1 reasons primes reject aerospace FAIRs.",
+      "std": "SAE AS9102 Rev C (Forms 1–3) & AS9100D Clause 8.5.1.3",
+      "url": "https://www.asytra.com/blog/as9102-forms-explained/"
+    },
+    "titleblock": {
+      "badge": "ZONE A1–A2 // TITLE BLOCK",
+      "title": "Title Block, Units & Default Tolerances",
+      "whatItIs": "The bottom-right master ID box showing Part Number, Revision, Sheet count (e.g., Sheet 1 of 3), Scale, Projection Angle (3rd Angle = standard U.S.), Units (mm vs. inches), and Default Decimal Tolerances.",
+      "howToRead": "Count the decimal places on any dimension without an explicit ± tolerance! If a dimension reads 12.50 (two decimal places), apply the .XX default tolerance (±0.13 mm). Three decimals (12.500) requires the tighter .XXX tolerance (±0.05 mm).",
+      "pitfall": "Mixing up millimeters and inches, or forgetting to check Sheet 2 and Sheet 3 of a multi-sheet PCBA drawing where bottom-side components and mechanical stackups live.",
+      "std": "ASME Y14.100 / ASME Y14.1 & NASA KSC-GP-435",
+      "url": "https://standards.nasa.gov/sites/default/files/standards/KSC/H/1/GP-435-Vol-I-Chg-H-1.pdf"
+    }
+  },
+  "drawingSymbols": [
+    {
+      "sym": "⌖",
+      "name": "True Position",
+      "desc": "Controls exact center location of mounting holes or connector pins relative to Datums A/B/C."
+    },
+    {
+      "sym": "⏥",
+      "name": "Flatness (Bow/Twist)",
+      "desc": "Limits how much a PCB surface or heatsink plane can warp between two parallel planes."
+    },
+    {
+      "sym": "⌓",
+      "name": "Surface Profile",
+      "desc": "Defines a 3D tolerance boundary around a board edge contour, cutout, or enclosure profile."
+    },
+    {
+      "sym": "⊥",
+      "name": "Perpendicularity",
+      "desc": "Ensures press-fit pins, standoffs, or right-angle headers sit 90° square to the datum plane."
+    },
+    {
+      "sym": "[ A ]",
+      "name": "Datum Feature",
+      "desc": "Primary physical reference surface/hole (A, B, or C) that all GD&T measurements start from."
+    },
+    {
+      "sym": "[12.50]",
+      "name": "Basic Dimension",
+      "desc": "Theoretically exact boxed number; tolerance is governed by a GD&T frame, NOT the title block."
+    },
+    {
+      "sym": "(25.40)",
+      "name": "Reference Dim",
+      "desc": "Information-only value in parentheses—do NOT reject hardware or require FAI measurement on it."
+    },
+    {
+      "sym": "△1",
+      "name": "Flag Note (Delta)",
+      "desc": "Points to a specific numbered requirement in the Notes list (e.g., staking, torque, keep-out)."
+    }
+  ],
+  "drawingChecklist": [
+    "Confirm Drawing Number, Revision Letter, and Total Sheet Count match the shop traveler / work order.",
+    "Check Units (mm vs. inches) and Default Decimal Tolerances (.X / .XX / .XXX) in the Title Block.",
+    "Read ALL General Notes and Flag Notes (△) before inspecting—drawing notes override default IPC rules.",
+    "Verify Polarity & Orientation (Pin 1 dot, tantalum \"+\" stripe, diode cathode band) against the Assembly View.",
+    "Confirm every dimension, GD&T frame, and note is ballooned and recorded with actual values on AS9102C Form 3."
+  ]
+}

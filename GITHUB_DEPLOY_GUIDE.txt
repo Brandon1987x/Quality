@@ -1,0 +1,24 @@
+AERO-IPC // Modular GitHub Pages Repository Package
+===================================================
+
+Folder Structure (Upload everything INSIDE aero_ipc_github_modular/ to your repo root):
+  index.html                  <- Lightweight app shell (~56 KB)
+  manifest.json               <- iOS Home Screen PWA manifest
+  apple-touch-icon.png        <- Custom 180x180 iPhone Home Screen icon
+  sw.js                       <- Offline Service Worker (caches app + JSON + 41 images)
+  data/
+    failure_modes.json        <- 10 failure modes, Class 1-3 criteria, plain-English guides
+    as9100_clauses.json       <- 10 AS9100 Rev D clauses & shop-floor takeaways
+    standards_docs.json       <- 16 U.S. standards, 24 open-source docs, 6 industry experts
+    drawings_guide.json       <- Interactive blueprint zones, 8 GD&T symbols, 5-step checklist
+  images/
+    reference/                <- 41 audited Desirable / Acceptable / Failure macro images
+    real/                     <- Drop real NASA / SolDef_AI / FICS-PCB photos here (<id>.jpg)
+  pdfs/                       <- Drop public-domain NASA / FAA / DoD PDFs here
+
+How to Deploy on GitHub Pages:
+  1. Unzip aero_ipc_github_modular.zip on your computer or iPhone.
+  2. Upload the contents INSIDE aero_ipc_github_modular/ directly to the root of your
+     public GitHub repository (so index.html, sw.js, data/, and images/ are at the top level).
+  3. Open https://<your-username>.github.io/<your-repo-name>/ in Safari on your iPhone 17 Pro Max.
+  4. Tap Share -> "Add to Home Screen". After one Wi-Fi load, sw.js caches the app for 100% offline use!

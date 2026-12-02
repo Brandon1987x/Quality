@@ -1,10 +1,17 @@
 {
   "name": "AERO-IPC // AS9100D & PCBA Failure Atlas",
   "short_name": "AERO-IPC",
-  "description": "Standalone PCBA Failure Visual Atlas & AS9100 Rev D Compliance Lookup",
+  "description": "Modular PCBA Failure Visual Atlas, Drawings Guide & AS9100 Rev D Lookup",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",
   "theme_color": "#090d16",
-  "orientation": "portrait-primary"
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
 }
